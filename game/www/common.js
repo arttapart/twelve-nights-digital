@@ -54,11 +54,25 @@ function acard(id, o = {}) {
   return `<div class="ac ${c.ty === 'wound' ? 'wound' : ''} ${o.cls || ''}" data-k="c-${esc(id)}${o.k || ''}" ${o.attr || ''}>${art ? `<img class="aill" src="${artU(art)}">` : ''}${costH(c)}<div class="ty ${TYC[c.ty]}">${TYN[c.ty]}${c.ty === 'magic' ? '' : ''}</div><div class="nmc">${esc(c.name)}</div>${pw}${stripH(c.strip)}${c.ty === 'spell' ? '<div class="spn">بلافاصله اجرا می‌شود و از بازی خارج می‌شود</div>' : ''}${o.seal ? `<span class="seal" style="background:${o.seal}"></span>` : ''}${o.n != null ? `<span class="cl">${fa(o.n)} کارت</span>` : ''}</div>`;
 }
 // wizard card face. tok = -1 defense tokens; o.dagger adds 1 more
+// a wizard card with uploaded art (Farshad 2026-11-07): the card takes the art's own proportions (same height as a drawn card),
+// the power and defense numbers are written on the art's diamond and shield (positions in rules.wizArt, measured on the art),
+// and «-1 defense» covers the art's shield with a red shield of the same outline. Cards without art are not touched.
+function wcardArt(w, art, tok, m, o) {
+  const A = RU.wizArt || {}, dm = (ART.dims || {})[art], aw = A.w || 672, ah = A.h || 1050;
+  const ratio = dm ? dm[0] / dm[1] : aw / ah, wd = Math.round(212 * ratio);
+  const P = (v, t) => (100 * v / t).toFixed(2) + '%';
+  const num = (k, v, col, cls) => { const q = A[k]; if (!q) return ''; return `<b class="wan ${cls}" style="left:${P(q.x, aw)};top:${P(q.y, ah)};font-size:${(100 * q.h / ah * 1.42).toFixed(2)}cqh;color:${col}">${fa(v)}</b>`; };
+  const pc = A.pow && (typeof A.pow.color === 'object' ? A.pow.color[w.g] : A.pow.color) || '#333';
+  const d = Math.max(1, w.d - m), hit = m && w.g !== 'N';
+  const sh = hit && A.shield ? `<svg class="wash" viewBox="0 0 ${aw} ${ah}" preserveAspectRatio="none"><defs><linearGradient id="wrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0453c"/><stop offset="1" stop-color="#a5161a"/></linearGradient></defs><polygon points="${A.shield}" fill="url(#wrg)"/></svg>` : '';
+  const def = w.g !== 'N' ? num('def', d, (A.def && A.def.color) || '#fff', hit ? 'hit' : '') + (hit && A.def ? `<s class="wao" style="left:${P(A.def.x, aw)};top:${P(A.def.y + A.def.h * 1.05, ah)}">${fa(w.d)}</s>` : '') : '';
+  return `<div class="wz artfull wart g${w.g} ${o.cls || ''}" data-k="w-${esc(w.id)}${o.k || ''}" ${o.attr || ''} style="width:${wd}px;height:212px;background-image:url('${artU(art)}')">${tok ? `<div class="mk">${fa(tok)}-</div>` : ''}${sh}${def}${num('pow', w.p, pc, 'p')}</div>`;
+}
 function wcard(id, tok = 0, o = {}) {
   const w = wiz(id); if (!w) return '';
   const m = (tok || 0) + (o.dagger ? 1 : 0);
   const art = ART.wizards && ART.wizards[id], md = (ART.mode && ART.mode.wizards) || 'full';
-  if (art && md === 'full') return `<div class="wz artfull g${w.g} ${o.cls || ''}" data-k="w-${esc(id)}${o.k || ''}" ${o.attr || ''} style="background-image:url('${artU(art)}')">${tok ? `<div class="mk">${fa(tok)}-</div>` : ''}${m && w.g !== 'N' ? `<div class="def hit">${fa(Math.max(1, w.d - m))}<s>${fa(w.d)}</s></div>` : ''}</div>`;
+  if (art && md === 'full') return wcardArt(w, art, tok, m, o);
   const d = Math.max(1, w.d - m);
   const t = TN[w.t] || ['', ''];
   return `<div class="wz g${w.g} ${o.cls || ''}" data-k="w-${esc(id)}${o.k || ''}" ${o.attr || ''}>${tok ? `<div class="mk">${fa(tok)}-</div>` : ''}${w.g !== 'N' ? `<div class="def ${m ? 'hit' : ''}">${fa(d)}${m ? `<s>${fa(w.d)}</s>` : ''}</div>` : ''}<div class="lv">${'<i></i>'.repeat(w.L)}</div><div class="wmid"><div class="pw">${fa(w.p)}</div></div><div class="we">${t[0] ? `<i class="wt">${t[0]} ${t[1]}</i>` : ''}${esc(w.g === 'N' ? 'جادوگر نوآموز' : w.txt)}</div><div class="wid">${esc(w.id)}</div></div>`;

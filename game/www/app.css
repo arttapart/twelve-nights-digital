@@ -422,3 +422,11 @@ body.monitor .M .top .chal .svi{width:24px;height:24px}
 /* active night: same box as the others (the generic .cur panel rule had stretched it), with a slow soft glow (Farshad 2026-11-06) */
 .nights .nt.cur{flex:none;padding:0;transform:scale(1.06);animation:ntGlow 3.6s ease-in-out infinite}
 @keyframes ntGlow{0%,100%{box-shadow:0 0 8px rgba(243,207,114,.25);background:rgba(243,207,114,.12)}50%{box-shadow:0 0 22px rgba(243,207,114,.6);background:rgba(243,207,114,.24)}}
+/* wizard card with uploaded art: numbers written on the art's shield and diamond (Farshad 2026-11-07) */
+.wz.wart{container-type:size;background-size:100% 100%!important}
+.wz.wart>.wan,.wz.wart>.wao,.wz.wart>.wash{display:block!important}
+.wz.wart .wan{position:absolute;transform:translate(-50%,-50%);font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;line-height:1;z-index:2;pointer-events:none}
+.wz.wart .wash{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.wz.wart .wao{position:absolute;transform:translate(-50%,0);font-size:6cqh;font-weight:800;color:#fff;background:#a5161a;border-radius:4px;padding:0 3px;line-height:1.2;z-index:2;opacity:.9}
+.wz.wart,[data-s] .wz.wart{border:0!important;border-radius:0!important;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.bslot .wz.wart{left:50%;transform-origin:top center;transform:translateX(-50%) scale(1.627)}

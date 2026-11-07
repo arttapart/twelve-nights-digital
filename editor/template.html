@@ -127,7 +127,7 @@ async function saveNow() { const ok = await idbPut('kv', 'game', JSON.stringify(
 async function putFile(path, blob) { if (FILES[path]) URL.revokeObjectURL(FILES[path].url); FILES[path] = { blob, url: URL.createObjectURL(blob) }; await idbPut('art', path, blob); }
 async function delFile(path) { if (FILES[path]) URL.revokeObjectURL(FILES[path].url); delete FILES[path]; await idbDel('art', path); }
 // art paths still referenced by the data
-function artRefs() { const s = new Set(); (function walk(o) { if (!o) return; if (typeof o === 'string') { s.add(o); return; } if (typeof o === 'object') for (const k in o) if (k !== 'mode') walk(o[k]); })(W.art); return s; }
+function artRefs() { const s = new Set(); (function walk(o) { if (!o) return; if (typeof o === 'string') { s.add(o); return; } if (typeof o === 'object') for (const k in o) if (k !== 'mode' && k !== 'dims') walk(o[k]); })(W.art); return s; }
 
 /* ---------- navigation ---------- */
 const TABS = [
@@ -418,10 +418,12 @@ VIEWS.art = m => {
     const ext = (file.name.match(/\.[a-z0-9]+$/i) || ['.png'])[0].toLowerCase();
     const old = (W.art[c] || {})[k]; if (old) await delFile(old);
     const p = c + '/' + String(k).replace(/[^a-zA-Z0-9_-]/g, '_') + ext;
+    // remember the image size: a wizard card with art takes the art's own proportions in the game (Farshad 2026-11-07)
+    if (ty === 'image') { try { const bm = await createImageBitmap(file); W.art.dims = W.art.dims || {}; W.art.dims[p] = [bm.width, bm.height]; bm.close && bm.close(); } catch (e) {} }
     await putFile(p, file); W.art[c] = W.art[c] || {}; W.art[c][k] = p; dirty('«' + file.name + '» گذاشته شد'); draw();
   };
   list.onclick = async e => { const s = e.target.closest('.slot'); if (!s) return;
-    if (e.target.dataset.x != null) { const p = W.art[s.dataset.c][s.dataset.k]; delete W.art[s.dataset.c][s.dataset.k]; if (!artRefs().has(p)) await delFile(p); dirty(); draw(); return; }
+    if (e.target.dataset.x != null) { const p = W.art[s.dataset.c][s.dataset.k]; delete W.art[s.dataset.c][s.dataset.k]; if (W.art.dims && !artRefs().has(p)) delete W.art.dims[p]; if (!artRefs().has(p)) await delFile(p); dirty(); draw(); return; }
     target = s; const f = $('f-up'); f.accept = s.dataset.ty === 'font' ? '.woff2,.woff,.ttf,.otf' : s.dataset.ty === 'audio' ? 'audio/*' : 'image/*'; f.click(); };
   $('f-up').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f && target) take(target, f); };
   list.ondragover = e => { const s = e.target.closest('.slot'); if (s) { e.preventDefault(); s.classList.add('drag'); } };
