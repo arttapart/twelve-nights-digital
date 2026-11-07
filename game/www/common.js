@@ -65,7 +65,7 @@ function wcardArt(w, art, tok, m, o) {
   const pc = A.pow && (typeof A.pow.color === 'object' ? A.pow.color[w.g] : A.pow.color) || '#333';
   const d = Math.max(1, w.d - m), hit = m && w.g !== 'N';
   const sh = hit && A.shield ? `<svg class="wash" viewBox="0 0 ${aw} ${ah}" preserveAspectRatio="none"><defs><linearGradient id="wrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0453c"/><stop offset="1" stop-color="#a5161a"/></linearGradient></defs><polygon points="${A.shield}" fill="url(#wrg)"/></svg>` : '';
-  const def = w.g !== 'N' ? num('def', d, (A.def && A.def.color) || '#fff', hit ? 'hit' : '') + (hit && A.def ? `<s class="wao" style="left:${P(A.def.x, aw)};top:${P(A.def.y + A.def.h * 1.05, ah)}">${fa(w.d)}</s>` : '') : '';
+  const def = w.g !== 'N' ? num('def', d, (A.def && A.def.color) || '#fff', hit ? 'hit' : '') : '';
   return `<div class="wz artfull wart g${w.g} ${o.cls || ''}" data-k="w-${esc(w.id)}${o.k || ''}" ${o.attr || ''} style="width:${wd}px;height:212px;background-image:url('${artU(art)}')">${tok ? `<div class="mk">${fa(tok)}-</div>` : ''}${sh}${def}${num('pow', w.p, pc, 'p')}</div>`;
 }
 function wcard(id, tok = 0, o = {}) {
