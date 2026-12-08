@@ -6943,6 +6943,18 @@
    "cards/s_m1s.webp": [
     660,
     1018
+   ],
+   "backs/academy.webp": [
+    521,
+    804
+   ],
+   "backs/wizard.webp": [
+    674,
+    1051
+   ],
+   "backs/demon.webp": [
+    521,
+    804
    ]
   },
   "cards": {
@@ -6992,6 +7004,11 @@
    "s_cs1": "cards/s_cs1.webp",
    "s_m1": "cards/s_m1.webp",
    "s_m1s": "cards/s_m1s.webp"
+  },
+  "backs": {
+   "academy": "backs/academy.webp",
+   "wizard": "backs/wizard.webp",
+   "demon": "backs/demon.webp"
   }
  },
  "texts": {},
