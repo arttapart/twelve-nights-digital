@@ -6759,7 +6759,239 @@
    "wizards/B3.jpg": [
     672,
     1050
+   ],
+   "cards/p_coin2.webp": [
+    660,
+    1018
+   ],
+   "cards/p_scr2.webp": [
+    660,
+    1018
+   ],
+   "cards/p_cs.webp": [
+    660,
+    1018
+   ],
+   "cards/p_any3.webp": [
+    660,
+    1018
+   ],
+   "cards/f_m3.webp": [
+    660,
+    1018
+   ],
+   "cards/f_m3s.webp": [
+    660,
+    1018
+   ],
+   "cards/m4.webp": [
+    660,
+    1018
+   ],
+   "cards/m4b.webp": [
+    660,
+    1018
+   ],
+   "cards/m5.webp": [
+    660,
+    1018
+   ],
+   "cards/m6.webp": [
+    660,
+    1018
+   ],
+   "cards/k_rmdraw.webp": [
+    660,
+    1018
+   ],
+   "cards/k_draw2.webp": [
+    660,
+    1018
+   ],
+   "cards/k_burndraw2.webp": [
+    660,
+    1018
+   ],
+   "cards/k_convert.webp": [
+    660,
+    1018
+   ],
+   "cards/k_gob2.webp": [
+    660,
+    1018
+   ],
+   "cards/k_dieres.webp": [
+    660,
+    1018
+   ],
+   "cards/k_draw3.webp": [
+    660,
+    1018
+   ],
+   "cards/k_pick3.webp": [
+    660,
+    1018
+   ],
+   "cards/k_recover.webp": [
+    660,
+    1018
+   ],
+   "cards/k_dieup.webp": [
+    660,
+    1018
+   ],
+   "cards/k_diex2.webp": [
+    660,
+    1018
+   ],
+   "cards/k_die2.webp": [
+    660,
+    1018
+   ],
+   "cards/k_both.webp": [
+    660,
+    1018
+   ],
+   "cards/m4_shelter.webp": [
+    660,
+    1018
+   ],
+   "cards/m4_luck.webp": [
+    660,
+    1018
+   ],
+   "cards/k_alch.webp": [
+    660,
+    1018
+   ],
+   "cards/crystal.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_rm.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_res.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_hall.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_ret.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_buy.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_draw.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_far.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_gate.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_praise.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_shield.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_alch.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_seal.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_fk.webp": [
+    660,
+    1018
+   ],
+   "cards/s_c1.webp": [
+    660,
+    1018
+   ],
+   "cards/s_s1.webp": [
+    660,
+    1018
+   ],
+   "cards/s_cs2.webp": [
+    660,
+    1018
+   ],
+   "cards/s_cs1.webp": [
+    660,
+    1018
+   ],
+   "cards/s_m1.webp": [
+    660,
+    1018
+   ],
+   "cards/s_m1s.webp": [
+    660,
+    1018
    ]
+  },
+  "cards": {
+   "p_coin2": "cards/p_coin2.webp",
+   "p_scr2": "cards/p_scr2.webp",
+   "p_cs": "cards/p_cs.webp",
+   "p_any3": "cards/p_any3.webp",
+   "f_m3": "cards/f_m3.webp",
+   "f_m3s": "cards/f_m3s.webp",
+   "m4": "cards/m4.webp",
+   "m4b": "cards/m4b.webp",
+   "m5": "cards/m5.webp",
+   "m6": "cards/m6.webp",
+   "k_rmdraw": "cards/k_rmdraw.webp",
+   "k_draw2": "cards/k_draw2.webp",
+   "k_burndraw2": "cards/k_burndraw2.webp",
+   "k_convert": "cards/k_convert.webp",
+   "k_gob2": "cards/k_gob2.webp",
+   "k_dieres": "cards/k_dieres.webp",
+   "k_draw3": "cards/k_draw3.webp",
+   "k_pick3": "cards/k_pick3.webp",
+   "k_recover": "cards/k_recover.webp",
+   "k_dieup": "cards/k_dieup.webp",
+   "k_diex2": "cards/k_diex2.webp",
+   "k_die2": "cards/k_die2.webp",
+   "k_both": "cards/k_both.webp",
+   "m4_shelter": "cards/m4_shelter.webp",
+   "m4_luck": "cards/m4_luck.webp",
+   "k_alch": "cards/k_alch.webp",
+   "crystal": "cards/crystal.webp",
+   "sp_rm": "cards/sp_rm.webp",
+   "sp_res": "cards/sp_res.webp",
+   "sp_hall": "cards/sp_hall.webp",
+   "sp_ret": "cards/sp_ret.webp",
+   "sp_buy": "cards/sp_buy.webp",
+   "sp_draw": "cards/sp_draw.webp",
+   "sp_far": "cards/sp_far.webp",
+   "sp_gate": "cards/sp_gate.webp",
+   "sp_praise": "cards/sp_praise.webp",
+   "sp_shield": "cards/sp_shield.webp",
+   "sp_alch": "cards/sp_alch.webp",
+   "sp_seal": "cards/sp_seal.webp",
+   "sp_fk": "cards/sp_fk.webp",
+   "s_c1": "cards/s_c1.webp",
+   "s_s1": "cards/s_s1.webp",
+   "s_cs2": "cards/s_cs2.webp",
+   "s_cs1": "cards/s_cs1.webp",
+   "s_m1": "cards/s_m1.webp",
+   "s_m1s": "cards/s_m1s.webp"
   }
  },
  "texts": {},

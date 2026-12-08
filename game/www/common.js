@@ -38,9 +38,9 @@ function stripH(s) {
   if (!s) return '<div class="nodun"></div>';
   let o = '';
   for (let i = 0; i < (s.step || 0); i++) o += sv('step');
-  if (s.run) o += '<span>دویدن</span>';
-  if (s.tele) o += '<span>تله‌پورت</span>';
-  if (s.eye) o += '<span>چشم سوم</span>';
+  if (s.run) o += sv('run');
+  if (s.tele) o += sv('tele');
+  if (s.eye) o += sv('eye');
   if (s.ft === 't') o += sv('torch'); else if (s.ft === 'a') o += sv('torch') + '/' + sv('pick');
   return `<div class="dun">${o}</div>`;
 }
