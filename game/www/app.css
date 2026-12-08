@@ -1,4 +1,6 @@
 /* real-app layer on top of the mockup stylesheet */
+/* text must never be resized by the phone's font-size setting or the browser's font boosting (Farshad 2026-12-08) */
+html{-webkit-text-size-adjust:100%!important;-moz-text-size-adjust:100%!important;text-size-adjust:100%!important}
 html,body{margin:0;padding:0!important;height:100%;overflow:hidden;background:#0b0c1d;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 body{font-family:"Vazirmatn",Tahoma,sans-serif}
 body.monitor #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%}

@@ -51,6 +51,10 @@ class MainActivity : ComponentActivity() {
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
         web.settings.mediaPlaybackRequiresUserGesture = false
+        // ignore Android's system font size: the UI is a fixed 390 px design scaled to the screen
+        web.settings.textZoom = 100
+        web.settings.minimumFontSize = 1
+        web.settings.minimumLogicalFontSize = 1
         web.webChromeClient = WebChromeClient()
         web.webViewClient = object : WebViewClient() {
             override fun onReceivedError(view: WebView, req: WebResourceRequest, err: WebResourceError) {

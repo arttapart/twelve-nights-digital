@@ -289,6 +289,8 @@ function fitCards(root) {
     while (over() && g++ < 14) for (const e of parts) { const f = parseFloat(getComputedStyle(e).fontSize); if (f > 8) e.style.fontSize = (f * .92).toFixed(1) + 'px'; }
   }
 }
+// card texts are fitted again once the bundled fonts have loaded (a fallback font measures differently)
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { try { fitCards(document.body); } catch (e) {} });
 function morph(root, html, screenKey) { morph0(root, html, screenKey); try { fitCards(root); } catch (e) {} }
 function morph0(root, html, screenKey) {
   if (!ANIM.on || !root.firstChild || root._sk !== screenKey) {
