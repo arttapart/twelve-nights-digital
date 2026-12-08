@@ -7019,6 +7019,10 @@
    "demons/16.webp": [
     694,
     1040
+   ],
+   "cards/W.webp": [
+    660,
+    1018
    ]
   },
   "cards": {
@@ -7067,7 +7071,8 @@
    "s_cs2": "cards/s_cs2.webp",
    "s_cs1": "cards/s_cs1.webp",
    "s_m1": "cards/s_m1.webp",
-   "s_m1s": "cards/s_m1s.webp"
+   "s_m1s": "cards/s_m1s.webp",
+   "W": "cards/W.webp"
   },
   "backs": {
    "academy": "backs/academy.webp",
