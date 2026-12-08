@@ -6955,6 +6955,70 @@
    "backs/demon.webp": [
     521,
     804
+   ],
+   "demons/1.webp": [
+    694,
+    1040
+   ],
+   "demons/2.webp": [
+    694,
+    1040
+   ],
+   "demons/3.webp": [
+    694,
+    1040
+   ],
+   "demons/4.webp": [
+    694,
+    1040
+   ],
+   "demons/5.webp": [
+    694,
+    1040
+   ],
+   "demons/6.webp": [
+    694,
+    1040
+   ],
+   "demons/7.webp": [
+    694,
+    1040
+   ],
+   "demons/8.webp": [
+    694,
+    1040
+   ],
+   "demons/9.webp": [
+    694,
+    1040
+   ],
+   "demons/10.webp": [
+    694,
+    1040
+   ],
+   "demons/11.webp": [
+    694,
+    1040
+   ],
+   "demons/12.webp": [
+    694,
+    1040
+   ],
+   "demons/13.webp": [
+    694,
+    1040
+   ],
+   "demons/14.webp": [
+    694,
+    1040
+   ],
+   "demons/15.webp": [
+    694,
+    1040
+   ],
+   "demons/16.webp": [
+    694,
+    1040
    ]
   },
   "cards": {
@@ -7009,6 +7073,24 @@
    "academy": "backs/academy.webp",
    "wizard": "backs/wizard.webp",
    "demon": "backs/demon.webp"
+  },
+  "demons": {
+   "0": "demons/1.webp",
+   "1": "demons/2.webp",
+   "2": "demons/3.webp",
+   "3": "demons/4.webp",
+   "4": "demons/5.webp",
+   "5": "demons/6.webp",
+   "6": "demons/7.webp",
+   "7": "demons/8.webp",
+   "8": "demons/9.webp",
+   "9": "demons/10.webp",
+   "10": "demons/11.webp",
+   "11": "demons/12.webp",
+   "12": "demons/13.webp",
+   "13": "demons/14.webp",
+   "14": "demons/15.webp",
+   "15": "demons/16.webp"
   }
  },
  "texts": {},

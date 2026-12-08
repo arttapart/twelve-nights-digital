@@ -182,7 +182,8 @@ function dcardH(ci, lv, paid, on) {
   const dm = DATA.demons[ci];
   const rew = r => Object.entries(r).map(([k, v]) => ({ f: `${sv('fame')}${fa(v)}`, e: `${sv('ess')}${fa(v)}`, c: `${sv('coin')}/${sv('scr')}${v > 1 ? '×' + fa(v) : ''}`, t: `${sv('torch')}${v > 1 ? '×' + fa(v) : ''}`, b: `${sv('pick')}${v > 1 ? '×' + fa(v) : ''}`, tb: `${sv('torch')}/${sv('pick')}`, st: `${sv('step')}${v > 1 ? '×' + fa(v) : ''}`, tp: 'تله‌پورت', dr: `کشیدن ${fa(v)}`, rm: 'حذف کارت' }[k] || k)).join(' ');
   const art = ART.demons && ART.demons[ci];
-  if (art) return `<div class="dc artfull lv${lv || 0}" style="background-image:url('${artU(art)}')">${lv ? `<span class="dlvl">${['', 'زرد', 'نارنجی', 'قرمز'][lv]}</span>` : ''}</div>`;
+  // art card: the rows of the other colours are dimmed, as in the plain card (row boxes measured on the 521x781 art)
+  if (art) return `<div class="dc artfull lv${lv || 0}" style="background-image:url('${artU(art)}')">${lv ? [1, 2, 3].filter(l => l !== lv).map(l => `<i class="dsr" style="top:${((156 + 192 * (l - 1)) / 7.81).toFixed(2)}%"></i>`).join('') + `<span class="dlvl">${['', 'زرد', 'نارنجی', 'قرمز'][lv]}</span>` : ''}</div>`;
   return `<div class="dc">${[['y', 1], ['o', 2], ['r', 3]].map(([c, l]) => `<div class="sec ${c} ${l === lv ? 'on' : ''}"><span class="dv">${fa(dm[c][0])}</span>${rew(dm[c][1])}</div>`).join('')}</div>`;
 }
 // a quiet guide in the corner of the fight screen: the defence values of this demon colour in the deck, and how many cards have each (Farshad 2026-11-06)
