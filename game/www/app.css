@@ -436,3 +436,40 @@ body.monitor .M .top .chal .svi{width:24px;height:24px}
 
 /* academy: buy (2/3) and swap (1/3) on one row (Farshad 2026-12-08) */
 .brow{display:flex;gap:8px}.brow .buyb{flex:2;min-width:0}.brow .swpb{flex:1;min-width:0;font-size:14px;padding-inline:6px;white-space:nowrap}
+/* every game card has round corners like a real card, rounder than before (Farshad 2026-12-09) */
+.ac,.ac.artfull,.wz,.wz.artfull,.dc,.dc.artfull,.wbk,.wflip .wfb,.hgc,.pg{border-radius:12%/7.8%!important}
+body .deck,body .deck.deck,body .dc.back.back{border-radius:12%/6.2%!important}
+/* magic die like the printed die (Farshad 2026-12-08): wand-level colour, black diamonds placed like pips */
+.dl1{--dc1:#62d86f;--dc2:#2f9d45}.dl2{--dc1:#5fc4f2;--dc2:#2386c4}.dl3{--dc1:#7f6cf0;--dc2:#4a36b8}.dl4{--dc1:#ffd84a;--dc2:#d9a414}
+.die3.dmag .cf{background:radial-gradient(circle at 35% 30%,var(--dc1) 0%,var(--dc2) 100%)!important;border-color:rgba(0,0,0,.35)!important;box-shadow:inset 0 0 14px rgba(0,0,0,.25)!important}
+.die3.dmag .dl1,.die3.dl1{--dc1:#62d86f;--dc2:#2f9d45}.die3.dl2{--dc1:#5fc4f2;--dc2:#2386c4}.die3.dl3{--dc1:#7f6cf0;--dc2:#4a36b8}.die3.dl4{--dc1:#ffd84a;--dc2:#d9a414}
+.dia{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:72%;height:72%}
+.dia i{width:62%;height:62%;margin:auto;background:#111;transform:rotate(45deg) scaleY(1.25);border-radius:8%}
+.dia.n1 i{grid-area:2/2}
+.dia.n2 i:nth-child(1){grid-area:1/3}.dia.n2 i:nth-child(2){grid-area:3/1}
+.dia.n3 i:nth-child(1){grid-area:1/3}.dia.n3 i:nth-child(2){grid-area:2/2}.dia.n3 i:nth-child(3){grid-area:3/1}
+.dia.n4 i:nth-child(1){grid-area:1/1}.dia.n4 i:nth-child(2){grid-area:1/3}.dia.n4 i:nth-child(3){grid-area:3/1}.dia.n4 i:nth-child(4){grid-area:3/3}
+.dia.n5 i:nth-child(1){grid-area:1/1}.dia.n5 i:nth-child(2){grid-area:1/3}.dia.n5 i:nth-child(3){grid-area:2/2}.dia.n5 i:nth-child(4){grid-area:3/1}.dia.n5 i:nth-child(5){grid-area:3/3}
+.die3 .dnum:has(.dia){width:100%;height:100%;display:flex;align-items:center;justify-content:center;max-width:none}
+.die3 .cf>.dia{margin:auto}
+.dfaces.dmagf b{background:linear-gradient(145deg,var(--dc1),var(--dc2))!important;border:1px solid rgba(0,0,0,.4)!important;border-radius:22%!important;width:32px!important;height:32px!important;box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.dfaces.dmagf .dia i{background:#111}
+.dfaces.dmagf .dia{width:84%;height:84%}.dfaces.dmagf .dia i{width:78%;height:78%}
+.dia.n1 i{width:150%!important;height:150%!important;justify-self:center;align-self:center;margin:0}
+img.chtok.up{transform:rotate(-90deg)}img.chtok.dn{transform:rotate(90deg)}
+.dia i{transform:rotate(45deg)!important;border-radius:0!important;width:64%!important;height:64%!important}
+.dfaces.dmagf .dia{width:80%!important;height:80%!important}.dfaces.dmagf .dia i{width:62%!important;height:62%!important}
+.dia.n1 i{width:120%!important;height:120%!important}
+.dfaces.dmagf b{overflow:visible!important}
+.dfaces.dmagf .dia{width:86%!important;height:86%!important}.dfaces.dmagf .dia i{width:84%!important;height:84%!important}
+.dfaces.dmagf .dia.n1 i,.die3 .dia.n1 i{width:130%!important;height:130%!important}
+/* magic die: Magnific images + tumble video (2026-12-09) */
+.die3.dimg{perspective:none;position:relative}
+.die3.dimg .dbox{position:relative;width:100%;height:100%}
+.die3.dimg .dface{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55));transition:opacity .2s}
+.die3.dimg .droll{position:absolute;width:170.67%;height:170.67%;left:-35.33%;top:-35.5%;opacity:0;pointer-events:none;transition:opacity .15s;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.die3.dimg.rolling .droll{opacity:1}.die3.dimg.rolling .dface{opacity:0}
+.die3.dimg .dq{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--s)*.5);font-weight:900;color:rgba(0,0,0,.55)}
+.die3.dimg[data-lv="3"] .dq{color:rgba(255,255,255,.8)}
+.die3.dimg.tap:not(.rolling) .dbox{animation:dieIdle2 3.2s ease-in-out infinite}
+@keyframes dieIdle2{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}

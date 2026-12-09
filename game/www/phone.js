@@ -87,6 +87,7 @@ function hpCost(c, p, T) {
 }
 let pickHouse = null, typedName = null;
 function lobby() {
+  document.body.dataset.scr = 'lobby';
   const L = S.lobby, mine = L.players[S.you];
   if (S.inGame && !mine) return `<div class="ph"><b style="font-size:26px;color:#f3cf72">۱۲ شب</b></div><div class="pmsg gold">بازی شروع شده است.</div>`;
   const used = L.players.filter((p, i) => i !== S.you).map(p => p.house);
@@ -149,6 +150,9 @@ function game() {
   else if (view === 'end' && myTurn()) body = endP();
   else if (myTurn() && S.ui && S.ui.dun && (!dunAway || G.dun.place || G.dun.portal)) body = dunP();
   else body = tabP();
+  // which screen is shown, for the screen's own material (Farshad 2026-12-09: each screen fits its theme)
+  const scr = G.phase === 'end' ? 'final' : mine && mine.kind === 'cell' ? 'cell' : (DQ || (mine && isDieQ(mine))) ? 'dice' : mine ? 'prompt' : G.phase === 'start' ? 'start' : G.battle ? 'battle' : G.phase === 'night' ? 'night' : (view === 'dice' && myTurn()) ? 'dice' : (G.fight && G.fight.pid === G.me) ? 'fight' : (view === 'end' && myTurn()) ? 'end' : (myTurn() && S.ui && S.ui.dun && (!dunAway || G.dun.place || G.dun.portal)) ? 'dun' : 'tab';
+  document.body.dataset.scr = scr;
   return header() + body;
 }
 // die questions (crystal duel, resource die, battle magic die): the same die screen and the same roll as the power die
@@ -258,12 +262,12 @@ function tabP() {
     o += mt ? poolH(false) : top;
     if (it) {
       const cost = Math.max(1, wiz(it.w.id).d - (it.w.tok || 0) - (Game_hasItem(p, 'dagger') ? 1 : 0) - (p.hp === 'hp_lord' ? 1 : 0));
-      o += `<div class="lbl" style="text-align:center">${it.src === 'res' ? 'کنار گذاشته برای تو' : 'تالار – جادوگر ' + fa(it.i + 1) + ' از ' + fa(G.hall.row.length)} – هزینهٔ استخدام = دفاع فعلی</div><div class="zoom" data-car="hall">${wcard(it.w.id, it.w.tok, { dagger: Game_hasItem(p, 'dagger') })}${arrsF()}</div>${dotsH(L.length, i)}`;
+      o += `${it.src === 'res' ? '<div class="lbl" style="text-align:center">کنار گذاشته برای تو</div>' : ''}<div class="zoom" data-car="hall">${wcard(it.w.id, it.w.tok, { dagger: Game_hasItem(p, 'dagger') })}${arrsF()}</div>${dotsH(L.length, i)}`;
       if (mt) o += `<div class="btn ${T.pool.power >= cost ? '' : 'off'}" data-do="hire" data-src="${it.src}" data-i="${it.i}">به خدمت گرفتن – ${sv('pow')} ${fa(cost)}</div>`;
     }
-    if (mt) o += `<div class="pbox" style="padding:10px 12px"><h5>گوبلین – هر نوبت ۱ بار${T.flags.gob2 ? ' – ۲ برابر' : ''}</h5><div class="brow"><div class="btn ghost ${T.gob ? 'off' : ''}" data-gob="coin" style="padding:9px">${sv('pow')}۱ ← ${sv('coin')}${T.flags.gob2 ? '۲' : '۱'}</div><div class="btn ghost ${T.gob ? 'off' : ''}" data-gob="scroll" style="padding:9px">${sv('pow')}۱ ← ${sv('scr')}${T.flags.gob2 ? '۲' : '۱'}</div></div></div>`;
+    if (mt) o += `<div class="gobrow"><span class="gbi">${sv('gob')}</span><span class="gbi bt">${sv('battle')}</span><div class="btn ghost ${T.gob ? 'off' : ''}" data-gob="coin">${sv('pow')} : ${sv('coin')}${T.flags.gob2 ? sv('coin') : ''}</div><div class="btn ghost ${T.gob ? 'off' : ''}" data-gob="scroll">${sv('pow')} : ${sv('scr')}${T.flags.gob2 ? sv('scr') : ''}</div></div>`;
     if (mt && p.hp === 'hp_alch') o += `<div class="btn ghost ${T.flags.hpAlch || !canPayC({ coin: 2 }) ? 'off' : ''}" data-do="hpalch">کیمیاگر: ${sv('coin')}۲ ← ${sv('scr')}۱ (هر نوبت ۱ بار)</div>`;
-  } else if (tab === 'board') o += boardP();
+  } else if (tab === 'board') o += top + boardP();
   return o + navH();
 }
 function Game_hasItem(p, k) { return p.items.slice(0, p.ups.slot2 ? 2 : 1).includes(k); }
@@ -273,14 +277,13 @@ const costInline = cost => Object.entries(cost).map(([k, v]) => k === 'pow' ? fa
 
 function boardP() {
   const G = S.G, p = me(), mt = myTurn();
-  let o = `<div class="subt">${['وضعیت برد شخصی', 'ارتقاها', 'رویدادها'].map((t, k) => `<span class="${sub === k ? 'on' : ''}" data-sub="${k}">${t}</span>`).join('')}</div>`;
+  let o = `<div class="subt">${['برد شخصی', 'ارتقاها', 'رویدادها'].map((t, k) => `<span class="${sub === k ? 'on' : ''}" data-sub="${k}">${t}</span>`).join('')}</div>`;
   if (sub === 0) {
     const act2 = p.items.slice(0, p.ups.slot2 ? 2 : 1);
-    o += `<div class="pbox"><h5>ذخیره</h5>${presH(p)}</div>
-<div class="pbox"><h5>مشعل و کلنگ – ۳ جا</h5><div class="tslots">${Array.from({ length: 3 }, (_, k) => k < p.torch ? `<i>${sv('torch')}</i>` : k < p.torch + p.pick ? `<i>${sv('pick')}</i>` : '<i class="e"></i>').join('')}</div></div>
-<div class="pbox" style="--wc:${WCOL[p.wand]}"><h5 style="color:var(--wc)">چوب‌دستی</h5><span style="color:var(--wc);font-weight:700">سطح ${fa(p.wand)} – تاس ${DIEN[p.wand]}</span><div class="dfaces wc">${DIEF[p.wand].map(v => `<b>${fa(v)}</b>`).join('')}</div></div>
-<div class="pbox"><h5>وسایل جادویی</h5><div class="octs">${[0, 1].map(k => k === 1 && !p.ups.slot2 ? `<div class="oct lk">${sv('lock')}</div>` : `<div class="oct">${p.items[k] ? `<span>${ITEMN[p.items[k]]}</span>` : ''}</div>`).join('')}</div>${p.items.length ? `<div class="lbl" style="margin-top:6px">${p.items.map(k => `<div>${act2.includes(k) ? '✓' : '·'} <b>${ITEMN[k]}</b>: ${ITEMT[k]}</div>`).join('')}</div>` : ''}${mt && p.items.length > 1 && !G.turn.played.length ? '<div class="btn ghost" data-do="items" style="margin-top:8px">جابه‌جا کردن وسایل</div>' : ''}</div>
-<div class="pbox grp3"><div><h5>کارت‌های اقدام</h5><span>دک ${fa(p.deckN)}</span><span>سوخته ${fa(p.discardN)}</span><span>حذف‌شده ${fa(p.removedN)}</span></div><div><h5>جادوگران</h5><span>${fa(p.wiz.length)} کارت</span></div><div><h5>زخم و شکار</h5><span>زخم ${fa(p.wounds)}</span><span>شکار ${fa(p.hunt)}</span><span>صندوقچه ${fa(p.chests)}</span></div></div>${hpBox(p.hp)}`;
+    o += `<div class="pboard"><div class="pbox"><h5>مشعل و کلنگ – ۳ جا</h5><div class="tslots">${Array.from({ length: 3 }, (_, k) => k < p.torch ? `<i>${sv('torch')}</i>` : k < p.torch + p.pick ? `<i>${sv('pick')}</i>` : '<i class="e"></i>').join('')}</div></div>
+<div class="pbox pwand" style="--wc:${WCOL[p.wand]}"><h5 style="color:var(--wc)">چوب‌دستی</h5><img class="wandc" src="${artU('wands/w' + Math.min(4, p.wand) + '.webp')}"><div class="wrow"><span style="color:var(--wc);font-weight:700">سطح ${fa(p.wand)}</span><div class="dfaces wc dmagf">${DIEF[p.wand].map(v => `<b class="dl${p.wand}">${diaH(v)}</b>`).join('')}</div></div></div>
+<div class="pbox pitems"><h5>وسایل جادویی</h5>${p.items.length > act2.length ? `<div class="oplus" data-do="itemsw"><svg viewBox="0 0 40 40"><polygon points="12,2 28,2 38,12 38,28 28,38 12,38 2,28 2,12" fill="none" stroke="#ded4bb" stroke-width="2"/><circle cx="12.5" cy="20" r="2.3" fill="#ded4bb"/><circle cx="20" cy="20" r="2.3" fill="#ded4bb"/><circle cx="27.5" cy="20" r="2.3" fill="#ded4bb"/></svg></div>` : ''}<div class="octs">${[0, 1].map(k => k === 1 && !p.ups.slot2 ? `<div class="oct lk">${sv('lock')}</div>` : `<div class="oct ${p.items[k] ? 'has' : ''}">${p.items[k] ? `<img class="itok" src="${artU('items/' + p.items[k] + '.webp')}">` : ''}</div>`).join('')}</div>${p.items.length ? `<div class="lbl" style="margin-top:6px">${p.items.map(k => `<div>${act2.includes(k) ? '✓' : '·'} <b>${ITEMN[k]}</b>: ${ITEMT[k]}</div>`).join('')}</div>` : ''}</div>
+<div class="pbox pstat">${[[['deck', p.deckN], ['disc', p.discardN], ['rm', p.removedN]], [['wound', p.wounds], ['hunt', p.hunt], ['chest', p.chests]]].map(g => `<div class="pslice">${g.map(([k, v]) => `<span>${sv(k)}${fa(v)}</span>`).join('')}</div>`).join('')}</div>${hpBox(p.hp)}</div>`;
   } else if (sub === 1) {
     const T = G.turn, have = r => (mt ? T.pool[r] || 0 : 0) + p.store[r];
     o += `<div class="pmsg gold" style="display:flex;gap:10px;justify-content:center;align-items:center">موجود: ${sv('coin')}${fa(have('coin'))} ${sv('scr')}${fa(have('scroll'))} ${sv('ess')}${fa(have('ess'))}</div><div class="upl">${Object.entries(UPN).map(([k, [n, b, a, c]]) => {
@@ -299,7 +302,7 @@ function diceP() {
   let o = poolH(false) + `<div class="dieb"><div class="lbl" style="font-size:15px">تاس ${DIEN[lv]} – سطح ${fa(lv)}${need > 1 ? ' – دو تاس' : ''}${T.flags.x2 ? ' – دو برابر' : ''}</div>`;
   const pend = d && d.acc < d.faces.length;       // rolled, not yet accepted
   // the die keeps exactly the same place before, during and after the roll: same rows above and below it
-  const facesRow = `<div class="dfaces">${DIEF[lv].map(v => `<b>${dieN(v)}</b>`).join('')}</div>`;
+  const facesRow = `<div class="dfaces dmagf">${DIEF[lv].map(v => `<b class="dl${lv}">${diaH(v)}</b>`).join('')}</div>`;
   if (!d) o += `${facesRow}${die3H('؟', { tap: true, lv })}<div class="lbl dhint">برای انداختن، روی تاس بزن</div></div><div class="btn" data-do="roll">انداختن تاس${need > 1 ? ' اول' : ''}</div>`;
   else {
     o += facesRow + die3H(dieHtml(d), { tap: !pend && !T.dieUsed, lv }) + `<div class="lbl dhint">${need > 1 ? d.vals.map((v, i) => 'تاس ' + fa(i + 1) + ': ' + dieN(v) + (i < d.acc ? ' (ثبت شد)' : '')).join(' – ') : '&nbsp;'}</div></div>`;
@@ -363,8 +366,11 @@ function fightP() {
   const G = S.G, F = G.fight, T = G.turn, p = me();
   const cur = F.pending != null ? F.cards[F.pending] : null, paid = F.cards.filter(c => c.paid);
   let o = `<div class="pmsg" style="background:rgba(240,138,42,.16);border:1.5px solid ${LVC[F.lv]};color:#ffd7b0">نبرد با اهریمن ${LVN[F.lv]} (سطح ${fa(F.lv)})</div><div class="ctr" style="gap:4px"><div class="lbl" style="font-size:15px">قدرت باقی‌مانده</div><div class="bigr" style="display:flex;gap:10px;align-items:center">${sv('pow')} ${fa(T.pool.power)}</div></div>`;
-  if (cur) o += `<div class="pbox"><h5>کارت روشده – دفاع ${fa(cur.def)}</h5>${T.pool.power >= cur.def ? 'می‌توانی شکستش بدهی.' : 'قدرت کافی نداری. می‌توانی کارت جادو بازی کنی یا تاس بیندازی.'}</div>`;
-  else o += `<div class="pbox"><h5>تا اینجا شکست دادی</h5>${fa(paid.length)} کارت – اگر نبرد را متوقف کنی پاداش‌ها و ${fa(F.lv)} ${sv('hunt')} را می‌گیری</div><div class="pmsg warn" style="font-size:13px">اگر ادامه بدهی و کارت بعدی را نتوانی شکست بدهی: پاداشی نمی‌گیری و ۱ زخم می‌گیری</div>`;
+  // the last revealed demon card, as on the monitor (Farshad 2026-12-09): the rows of the other colours dimmed
+  const lastC = cur || F.cards[F.cards.length - 1], dArt = lastC && ART.demons && ART.demons[lastC.ci];
+  if (dArt) o += `<div class="frow"><div class="fdc"><div class="dc artfull lv${F.lv}" style="background-image:url('${artU(dArt)}')">${[1, 2, 3].filter(l => l !== F.lv).map(l => `<i class="dsr" style="top:${((156 + 192 * (l - 1)) / 7.81).toFixed(2)}%"></i>`).join('')}</div></div>`;
+  if (cur) o += `<div class="pbox"><h5>کارت روشده – دفاع ${fa(cur.def)}</h5>${T.pool.power >= cur.def ? 'می‌توانی شکستش بدهی.' : 'قدرت کافی نداری. می‌توانی کارت جادو بازی کنی یا تاس بیندازی.'}</div>${dArt ? '</div>' : ''}`;
+  else o += `${dArt ? '</div>' : ''}<div class="pbox"><h5>تا اینجا شکست دادی</h5>${fa(paid.length)} کارت – اگر نبرد را متوقف کنی پاداش‌ها و ${fa(F.lv)} ${sv('hunt')} را می‌گیری</div><div class="pmsg warn" style="font-size:13px">اگر ادامه بدهی و کارت بعدی را نتوانی شکست بدهی: پاداشی نمی‌گیری و ۱ زخم می‌گیری</div>`;
   if (cur) o += `<div class="brow"><div class="btn grn ${T.pool.power >= cur.def ? '' : 'off'}" data-do="f_pay">پرداخت ${fa(cur.def)} ${sv('pow')}</div><div class="btn red" data-do="f_lose">قبول شکست</div></div>${Game_hasItem(p, 'mirror') && !F.mirror ? '<div class="btn ghost" data-do="f_mirror">آینهٔ دگرگونی: کارت دیگر</div>' : ''}${T.flags.luck ? '<div class="btn ghost" data-do="f_luck">بخت دوباره: کارت دیگر</div>' : ''}`;
   else o += `<div class="brow"><div class="btn grn" data-do="f_stop">توقف نبرد</div><div class="btn red" data-do="f_next">ادامه</div></div>`;
   const mag = p.hand.filter(x => card(x.c).ty === 'magic');
@@ -469,7 +475,8 @@ function bHandWatch() {
 let NEWB = null;
 function finalP() {
   const G = S.G, F = G.final, r = F.rows.find(x => x.id === G.me), rank = F.rows.indexOf(r) + 1;
-  return `<div class="ctr" style="gap:4px;padding:14px 0"><div class="bigr">${fa(r.total)}</div><div style="font-weight:800">${F.winners.includes(G.me) ? 'استاد اعظم سحر! 🏆' : 'نفر ' + fa(rank)}</div></div><div class="pbox"><div class="kv">امتیازشمار<b>${fa(r.during)}</b></div><div class="kv">کارت‌های آکادمی<b>${fa(r.cards)}</b></div><div class="kv">زخم<b style="color:#ff8a7a">${r.wounds ? fa(r.wounds) + '-' : '۰'}</b></div><div class="kv">جوهره<b>${fa(r.ess)}</b></div><div class="kv" style="border:0">سکه و طومار (هر ۲ = ۱)<b>${fa(r.cs)}</b></div></div><div style="flex:1"></div>${S.host ? '<div class="btn" data-do="newgame">بازی تازه</div>' : ''}`;
+  // on the proclamation parchment like the monitor's final screen, each line with the game's own icon
+  return `<div class="fproc"><div class="ctr" style="gap:4px;padding:6px 0 10px"><div class="bigr" style="display:flex;gap:10px;align-items:center">${sv('fame')} ${fa(r.total)}</div><div style="font-weight:800">${F.winners.includes(G.me) ? 'استاد اعظم سحر! 🏆' : 'نفر ' + fa(rank)}</div></div><div class="pbox"><div class="kv">${sv('fame')} امتیازشمار<b>${fa(r.during)}</b></div><div class="kv">${sv('deck')} کارت‌های آکادمی<b>${fa(r.cards)}</b></div><div class="kv">${sv('wound')} زخم<b class="neg">${r.wounds ? fa(r.wounds) + '-' : '۰'}</b></div><div class="kv">${sv('ess')} جوهره<b>${fa(r.ess)}</b></div><div class="kv" style="border:0">${sv('coin')}${sv('scr')} سکه و طومار (هر ۲ = ۱)<b>${fa(r.cs)}</b></div></div></div><div style="flex:1"></div>${S.host ? '<div class="btn" data-do="newgame">بازی تازه</div>' : ''}`;
 }
 
 // ---------- input ----------

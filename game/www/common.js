@@ -77,9 +77,12 @@ function wcard(id, tok = 0, o = {}) {
   const t = TN[w.t] || ['', ''];
   return `<div class="wz g${w.g} ${o.cls || ''}" data-k="w-${esc(id)}${o.k || ''}" ${o.attr || ''}>${tok ? `<div class="mk">${fa(tok)}-</div>` : ''}${w.g !== 'N' ? `<div class="def ${m ? 'hit' : ''}">${fa(d)}${m ? `<s>${fa(w.d)}</s>` : ''}</div>` : ''}<div class="lv">${'<i></i>'.repeat(w.L)}</div><div class="wmid"><div class="pw">${fa(w.p)}</div></div><div class="we">${t[0] ? `<i class="wt">${t[0]} ${t[1]}</i>` : ''}${esc(w.g === 'N' ? 'جادوگر نوآموز' : w.txt)}</div><div class="wid">${esc(w.id)}</div></div>`;
 }
+// challenge markers = Farshad's printed octagonal tokens (tokens/sheet.png)
+const CHA = new Set(['e_removed', 'e_coin', 'e_scroll', 'e_ess', 'e_ups', 'l_chest', 'l_wiz3', 'l_magic4', 'l_wiz', 'f_hunt']);
+const chalImg = (k, h) => CHA.has(k) ? `<img class="chtok ${RU.challenges[k] && RU.challenges[k].dir === 'min' ? 'dn' : 'up'}" src="${artU('chal/' + k + '.webp')}" style="height:${h}px;width:auto;vertical-align:middle;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))">` : '◎';
 function nightsH(G) {
   let o = '';
-  for (let n = 1; n <= G.cfg.nights; n++) { const b = G.battleNights.includes(n), c = G.chal[n]; o += `<div class="nt ${n < G.night ? 'past' : ''} ${n === G.night ? 'cur' : ''}">${fa(n)}<small>${b ? '⚔' : ''}${c ? '◎' : ''}</small></div>`; }
+  for (let n = 1; n <= G.cfg.nights; n++) { const b = G.battleNights.includes(n), c = G.chal[n]; o += `<div class="nt ${n < G.night ? 'past' : ''} ${n === G.night ? 'cur' : ''}"><b class="nn">${fa(n)}</b><small>${b ? '⚔' : ''}</small>${c ? chalImg(c, 30) : ''}</div>`; }
   return `<div class="nights">${o}</div>`;
 }
 const pColor = (G, id) => G.players[id].color;
@@ -320,16 +323,52 @@ function morph0(root, html, screenKey) {
 const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
 const pipF = n => `<div class="pips">${[...Array(9)].map((_, i) => `<i class="${PIPS[n].includes(i) ? 'on' : ''}"></i>`).join('')}</div>`;
 // every face carries a number (Farshad 2026-11-06: all faces alike, not one number and five pip faces); the side faces show the other faces of that die
-function sideN(lv, i) { const f = (DIEF && DIEF[Math.min(4, lv || 1)]) || [1, 2, 3, 4, 5, 6], v = f[(i + 1) % f.length]; return `<b class="snum ${v === 0 ? 'long' : ''}">${dieN(v)}</b>`; }
+// the magic die looks like the printed one (Farshad 2026-12-08): coloured by wand level, black diamonds instead of numbers
+const faN = t => { const m = String(t).trim().replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/^صفر$/, '0'); return /^\d$/.test(m) ? +m : null; };
+const diaH = v => `<span class="dia n${v}">${'<i></i>'.repeat(v)}</span>`;
+const faceH = (lv, t) => { const v = lv ? faN(t) : null; return v == null ? t : diaH(v); };
+function sideN(lv, i) { if (lv) { const f = DIEF[Math.min(4, lv)] || [1, 2, 3, 4, 5, 6]; return diaH(f[(i + 1) % f.length]); } const f = (DIEF && DIEF[Math.min(4, lv || 1)]) || [1, 2, 3, 4, 5, 6], v = f[(i + 1) % f.length]; return `<b class="snum ${v === 0 ? 'long' : ''}">${dieN(v)}</b>`; }
+// magic die = Magnific die images (Farshad 2026-12-09): face pictures per wand colour + a tumble video; the face shown is always the counted value
+const DCOL = { 1: 'g', 2: 'b', 3: 'v', 4: 'y' };
+const dLast = t => { const parts = String(t).replace(/<[^>]*>/g, '').split('+'); return faN(parts[parts.length - 1]); };
+const dFace = (lv, v) => artU('dice/' + DCOL[Math.min(4, lv)] + '_' + (v == null ? 0 : v) + '.webp');
+function dieImgH(txt, o) {
+  const lv = Math.min(4, o.lv), v = dLast(txt);
+  return `<div class="die3 dimg ${o.tap ? 'tap' : ''} ${o.cls || ''}" data-k="die3${o.k || ''}"${o.tap ? ' data-tap="1"' : ''} data-lv="${lv}"><div class="dbox"><img class="dface" src="${dFace(lv, v)}"><video class="droll" muted playsinline preload="auto" src="${artU('dice/roll_' + DCOL[lv] + '.webm')}"></video>${v == null ? '<b class="dq">؟</b>' : ''}<b class="dnum" hidden>${txt}</b></div></div>`;
+}
 function die3H(txt, o = {}) {
-  return `<div class="die3 ${o.tap ? 'tap' : ''} ${o.cls || ''}" data-k="die3${o.k || ''}"${o.tap ? ' data-tap="1"' : ''}><div class="cube"><div class="cf fr"><b class="dnum ${/\+|صفر/.test(txt) ? 'long' : ''}">${txt}</b></div>${['bk', 'rt', 'lf', 'tp', 'bt'].map((c, i) => `<div class="cf ${c}">${sideN(o.lv, i)}</div>`).join('')}</div></div>`;
+  if (o.lv) return dieImgH(txt, o);
+  const mg = o.lv ? ` dmag dl${Math.min(4, o.lv)}` : '', ft = faceH(o.lv, txt);
+  return `<div class="die3 ${o.tap ? 'tap' : ''} ${o.cls || ''}${mg}" data-k="die3${o.k || ''}"${o.tap ? ' data-tap="1"' : ''} data-lv="${o.lv || ''}"><div class="cube"><div class="cf fr"><b class="dnum ${ft === txt && /\+|صفر/.test(txt) ? 'long' : ''}">${ft}</b></div>${['bk', 'rt', 'lf', 'tp', 'bt'].map((c, i) => `<div class="cf ${c}">${sideN(o.lv, i)}</div>`).join('')}</div></div>`;
 }
 // the Persian zero (۰) is a small dot and on a die it reads like one pip, so a zero is written as a word
 const dieN = v => v === 0 ? 'صفر' : fa(v);
 let DIEBUSY = false;   // true while a die of this screen is still rolling: the result buttons wait for it
 const D3 = { w: 1150, rest: 'rotateX(-16deg) rotateY(20deg)', ax: '1,.85,.35' };
+function dimgSpin(el, lv) {
+  const st0 = el._d3; if (st0 && st0.on) return st0;
+  const st = el._d3 = { on: true, land: null }; el._keep = true; el.classList.add('anim');
+  if (!ANIM.on) return st;
+  const vd = el.querySelector('.droll'), q = el.querySelector('.dq'); if (q) q.remove();
+  vd.currentTime = 0; el.classList.add('rolling'); const pr = vd.play(); if (pr && pr.catch) pr.catch(() => {});
+  const tick = () => {
+    if (!st.on) return;
+    if (!el.isConnected) { st.on = false; el._keep = false; return; }
+    const t = vd.currentTime, D = vd.duration || 2.9;
+    if (t >= D - 0.32) {
+      if (st.land) { st.on = false; el.querySelector('.dface').src = dFace(lv, dLast(st.land.html)); el.classList.remove('rolling', 'anim'); el._keep = false;
+        if (el.animate) el.querySelector('.dface').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.07)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' });
+        setTimeout(() => { if (st.land.done) st.land.done(); }, 250); return; }
+      vd.currentTime = 0.05; const p2 = vd.play(); if (p2 && p2.catch) p2.catch(() => {});
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  return st;
+}
 function die3Spin(el, lv) {
   if (!el) return null;
+  if (el.classList.contains('dimg')) return dimgSpin(el, lv);
   const st0 = el._d3; if (st0 && st0.on) return st0;
   const cube = el.querySelector('.cube'), num = el.querySelector('.dnum');
   const faces = DIEF[Math.min(4, lv || 1)] || [1, 2, 3, 4, 5, 6];
@@ -345,7 +384,7 @@ function die3Spin(el, lv) {
     else { const L = st.land, u = Math.min(1, (now - L.t0) / L.T); a = L.a0 + L.D * (1 - Math.pow(1 - u, 3)); st.a = a; end = u >= 1; }
     // a new number only while the front face points away (each pass of 180° + n·360°)
     const k = Math.floor((a + 180) / 360);
-    if (k !== st.k) { st.k = k; if (st.land && a >= st.land.fin - 360) num.innerHTML = st.land.html; else { const v = faces[Math.floor(Math.random() * faces.length)]; num.textContent = dieN(v); num.classList.toggle('long', v === 0); } }
+    if (k !== st.k) { st.k = k; if (st.land && a >= st.land.fin - 360) num.innerHTML = st.land.html; else { const v = faces[Math.floor(Math.random() * faces.length)]; if (lv) { num.innerHTML = diaH(v); num.classList.remove('long'); } else { num.textContent = dieN(v); num.classList.toggle('long', v === 0); } } }
     cube.style.transform = `${D3.rest} rotate3d(${D3.ax},${end ? 0 : a % 360}deg)`;
     if (end) { st.on = false; num.innerHTML = st.land.html; cube.style.transform = ''; el.classList.remove('anim'); el._keep = false;
       if (el.animate) el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.07)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' });
@@ -359,8 +398,10 @@ function die3Spin(el, lv) {
 function die3Land(el, html, lv, done) {
   if (!el) { if (done) done(); return; }
   let st = el._d3; if (!st || !st.on) st = die3Spin(el, lv);
-  if (!ANIM.on) { st.on = false; el._keep = false; el.classList.remove('anim'); el.querySelector('.dnum').innerHTML = html; if (done) done(); return; }
-  el.querySelector('.dnum').classList.toggle('long', /\+|صفر/.test(html));
+  if (el.classList.contains('dimg')) { el.querySelector('.dnum').innerHTML = html; if (!ANIM.on) { st.on = false; el._keep = false; el.classList.remove('anim', 'rolling'); el.querySelector('.dface').src = dFace(lv, dLast(html)); const q = el.querySelector('.dq'); if (q) q.remove(); if (done) done(); return; } st.land = { html, done }; return; }
+  if (!ANIM.on) { st.on = false; el._keep = false; el.classList.remove('anim'); el.querySelector('.dnum').innerHTML = faceH(lv, html); if (done) done(); return; }
+  html = faceH(lv, html);
+  el.querySelector('.dnum').classList.toggle('long', !/class="dia/.test(html) && /\+|صفر/.test(html));
   const a0 = st.a, fin = Math.ceil((a0 + 540) / 360) * 360, D = fin - a0;
   st.land = { t0: performance.now(), a0, D, T: 3 * D / D3.w * 1000, fin, html, done };
 }
@@ -373,7 +414,7 @@ function dieFx(host, r, cls) {
   host.appendChild(el);
   const d = el.querySelector('.die3');
   const out = () => setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 450); }, 1400);
-  if (!ANIM.on) { d.querySelector('.dnum').textContent = fin; out(); return; }
+  if (!ANIM.on) { if (d.classList.contains('dimg')) die3Land(d, fin, r.lv, out); else { d.querySelector('.dnum').textContent = fin; out(); } return; }
   die3Spin(d, r.lv); setTimeout(() => die3Land(d, fin, r.lv, out), 350);
 }
 

@@ -84,7 +84,7 @@ function chalLine(G) {
   const nk = Object.keys(G.chal).map(Number).filter(n => n >= G.night).sort((a, b) => a - b)[0];
   if (!nk) return '';
   const [name, pts] = CHN[G.chal[nk]];
-  return `${nk === G.night ? 'چالش امشب' : 'چالش شب ' + fa(nk)}: <b>${name}</b> – ${fa(pts)} ${sv('fame')}`;
+  return `${chalImg(G.chal[nk], 40)} ${nk === G.night ? 'چالش امشب' : 'چالش شب ' + fa(nk)}: <b>${name}</b> – ${fa(pts)} ${sv('fame')}`;
 }
 function topH(G, extra) {
   const T = G.turn;
@@ -217,13 +217,13 @@ ${chalStrip(G)}
 // the challenge tokens chosen for this game, each tagged with the night it sits on (Farshad 2026-11-05)
 function chalStrip(G) {
   const ns = Object.keys(G.chal).map(Number).sort((a, b) => a - b);
-  return `<div style="display:flex;gap:16px;justify-content:center;padding:18px 10px 0;flex-wrap:wrap">${ns.map(n => { const [name, pts] = CHN[G.chal[n]] || ['؟', 0]; return `<div class="zone" style="align-items:center;gap:8px;padding:12px 18px;min-width:230px;max-width:300px;text-align:center"><span class="tag" style="font-size:18px">چالش شب ${fa(n)}</span><b style="font-size:21px;line-height:1.5">${esc(name)}</b><span style="font-size:19px">${fa(pts)} ${sv('fame')}</span></div>`; }).join('')}</div>`;
+  return `<div style="display:flex;gap:16px;justify-content:center;padding:18px 10px 0;flex-wrap:wrap">${ns.map(n => { const [name, pts] = CHN[G.chal[n]] || ['؟', 0]; return `<div class="zone" style="align-items:center;gap:8px;padding:12px 18px;min-width:230px;max-width:300px;text-align:center">${chalImg(G.chal[n], 96)}<span class="tag" style="font-size:18px">چالش شب ${fa(n)}</span><b style="font-size:21px;line-height:1.5">${esc(name)}</b><span style="font-size:19px">${fa(pts)} ${sv('fame')}</span></div>`; }).join('')}</div>`;
 }
 
 // ---------- night ----------
 function chalH(C) {
   const [name, pts] = CHN[C.k], mx = Math.max(1, ...C.vals.map(v => v.v));
-  return `<h2>توکن چالش شب ${fa(C.night)}</h2><div style="font-size:34px;font-weight:800">${name} – ${fa(pts)} ${sv('fame')}</div><div class="bars">${C.vals.slice().sort((a, b) => (RU.challenges[C.k] && RU.challenges[C.k].dir === 'min' ? a.v - b.v : b.v - a.v)).map(v => `<div class="bar"><span class="nm">${NM(v.id)}</span><span class="tr"><b style="width:${v.v / mx * 100}%;background:${H(v.id)}"></b></span><span class="v">${fa(v.v)}</span></div>`).join('')}</div><div class="banner" style="background:rgba(243,207,114,.14);border-color:#f3cf72;color:#ffe7a6">${C.winners.length ? C.winners.map(NM).join(' و ') + ' ← ' + fa(C.pts) + ' ' + sv('fame') + (C.winners.length > 1 ? ' (تقسیم و گرد به پایین)' : '') : 'کسی امتیاز نگرفت'}</div>`;
+  return `<h2>توکن چالش شب ${fa(C.night)}</h2>${chalImg(C.k, 120)}<div style="font-size:34px;font-weight:800">${name} – ${fa(pts)} ${sv('fame')}</div><div class="bars">${C.vals.slice().sort((a, b) => (RU.challenges[C.k] && RU.challenges[C.k].dir === 'min' ? a.v - b.v : b.v - a.v)).map(v => `<div class="bar"><span class="nm">${NM(v.id)}</span><span class="tr"><b style="width:${v.v / mx * 100}%;background:${H(v.id)}"></b></span><span class="v">${fa(v.v)}</span></div>`).join('')}</div><div class="banner" style="background:rgba(243,207,114,.14);border-color:#f3cf72;color:#ffe7a6">${C.winners.length ? C.winners.map(NM).join(' و ') + ' ← ' + fa(C.pts) + ' ' + sv('fame') + (C.winners.length > 1 ? ' (تقسیم و گرد به پایین)' : '') : 'کسی امتیاز نگرفت'}</div>`;
 }
 function nightScr() {
   const G = S.G, Q = G.nightQ;
