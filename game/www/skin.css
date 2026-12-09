@@ -1,0 +1,373 @@
+/* skin: top-down materials approved by Farshad (2026-12-07..09); built by tools from the approved samples */
+/* ===== monitor base (pages 1-7) ===== */
+body.monitor #stage>.M{background:url("art/ui/t_table.webp") center/cover no-repeat!important}
+body.monitor .zA{background:url("art/ui/t_acad.webp") center/100% 100% no-repeat!important;border:0!important;box-shadow:0 10px 22px rgba(0,0,0,.65)!important;border-radius:14px!important}
+body.monitor .zH{background:url("art/ui/t_hall.webp") center/100% 100% no-repeat!important;border:0!important;box-shadow:0 10px 22px rgba(0,0,0,.65)!important;border-radius:4px!important}
+body.monitor .zH .zt, body.monitor .zH .zt *{color:#3a2412!important;text-shadow:0 1px 0 rgba(255,235,200,.35)!important}
+body.monitor .side .mm{background:url("art/ui/t_slab.webp") center/100% 100% no-repeat!important;border:0!important;box-shadow:0 10px 22px rgba(0,0,0,.7)!important}
+
+/* 10: rows - boxes taller, empty band above players smaller */
+body.monitor .M:not(.MX){grid-template-rows:96px 372px 398px minmax(0,1fr)!important}
+/* 6,7: academy - title off the corner flourish, cards inside the gold line */
+body.monitor .zA{padding:34px 70px 64px 70px!important}
+body.monitor .zA .rowc{zoom:.93}
+body.monitor .zA .zt{padding:0 34px!important;margin-bottom:6px}
+body.monitor .zA .rowc{gap:9px!important;align-items:flex-end!important;justify-content:center!important}
+/* 8: hall - cards centred inside the parchment, away from burnt edges */
+body.monitor .zH{padding:26px 70px 26px 70px!important}
+body.monitor .zH .rowc{padding:0!important;align-items:center!important;justify-content:center!important;flex:1}
+/* 9: dungeon - map fills the slab's inner field, title on a small plaque */
+body.monitor .side .mm{position:relative!important;padding:0!important}
+body.monitor .side .mm h4{position:absolute;top:2px;left:50%;transform:translateX(-50%);margin:0;padding:2px 18px;background:linear-gradient(#2b2219,#16110c);border:1px solid #b8954599;border-radius:3px;box-shadow:0 3px 8px #000a;z-index:2;white-space:nowrap}
+body.monitor .side .mm .mmap{position:absolute;inset:17% 15% 15% 15%;display:flex;align-items:center;justify-content:center}
+body.monitor .side .mm .mmap svg{width:100%!important;height:100%!important}
+
+/* 12: remaining boxes */
+body.monitor .zG{background:url("art/ui/t_gob.webp") center/100% 100% no-repeat!important;border:0!important;box-shadow:0 10px 22px rgba(0,0,0,.7)!important;padding:34px 30px!important}
+body.monitor .side .cur{background:url("art/ui/t_cur.webp") center/100% 100% no-repeat!important;border:0!important;box-shadow:0 10px 22px rgba(0,0,0,.7)!important;padding:30px 30px!important}
+body.monitor .side .cur .spend{background:rgba(10,6,18,.55)!important;border-color:#b8954566!important}
+body.monitor .pbar .pt{background:url("art/ui/t_pl.webp") center/100% 100% no-repeat!important;border:0!important;box-shadow:0 8px 18px rgba(0,0,0,.7)!important;padding-left:30px!important;padding-right:30px!important}
+body.monitor .pbar .pt.on{box-shadow:0 0 0 2px #d9b45a,0 0 22px rgba(217,180,90,.55),0 8px 18px rgba(0,0,0,.7)!important}
+body.monitor .M>.top{background:url("art/ui/t_top.webp") center/100% 100% no-repeat!important;border:0!important;box-shadow:0 8px 18px rgba(0,0,0,.6)!important;padding:0 34px!important}
+
+
+/* night track: octagonal sockets carved in the stone, hourglass on the active night */
+body.monitor .M .nights{gap:8px!important}
+body.monitor .M .nt{width:74px!important;height:74px!important;background:url("art/ui/t_sock.webp") center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);color:#c9b07a!important;text-shadow:0 2px 3px #000!important;position:relative}
+body.monitor .M .nt{font-size:18px!important;line-height:1!important;padding-top:2px!important}
+body.monitor .M .nt small{color:#9aa6b8!important;font-size:14px!important;margin-top:2px!important}
+body.monitor .M .nights .nt.cur{transform:none!important;animation:none!important;clip-path:none!important;overflow:visible!important;color:transparent!important}
+body.monitor .M .nights .nt.cur small{opacity:0}
+body.monitor .M .nights .nt.cur{background:none!important}
+body.monitor .M .nights .nt.cur::before{content:"";position:absolute;inset:0;background:url("art/ui/t_sock.webp") center/100% 100% no-repeat;clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);z-index:1}
+body.monitor .M .nights .nt.cur::after{content:"";position:absolute;left:50%;top:50%;width:50px;height:68px;transform:translate(-50%,-52%);background:url("art/ui/t_hg.webp") center/contain no-repeat;filter:drop-shadow(0 6px 6px rgba(0,0,0,.8)) drop-shadow(0 0 10px rgba(240,200,110,.35));z-index:3}
+
+
+/* page 2: dungeon mode */
+body.monitor .dmap{background:url("art/ui/t_dfloor.webp") center/cover no-repeat!important;border:0!important;box-shadow:inset 0 0 80px rgba(0,0,0,.85),0 10px 22px rgba(0,0,0,.7)!important}
+body.monitor .dmap svg [stroke-dasharray]{stroke:rgba(214,196,150,.35)!important;fill:rgba(0,0,0,.28)!important}
+body.monitor .dmap .dlab{background:linear-gradient(#2b2219,#16110c)!important;border:1px solid #b8954599!important;border-radius:3px!important;box-shadow:0 3px 8px #000a!important;color:#e8cf8a!important}
+body.monitor .dside .cur{background:url("art/ui/t_iron.webp") center/100% 100% no-repeat!important;border:0!important;box-shadow:0 10px 22px rgba(0,0,0,.7)!important;padding:78px 30px 70px!important}
+body.monitor .dside .cur *{text-shadow:0 2px 4px #000}
+body.monitor .dside .legend{background:rgba(0,0,0,.22)!important;border:0!important;border-radius:6px!important;box-shadow:inset 0 10px 18px rgba(0,0,0,.85),inset 0 -2px 3px rgba(170,190,215,.18),inset 0 0 0 1px rgba(0,0,0,.6),0 1px 0 rgba(170,190,215,.12)!important;padding:34px 30px!important}
+body.monitor .dside .legend *{color:#d7dccf!important;text-shadow:0 1px 3px #000}
+
+
+/* page 3: battle */
+body.monitor .plat .pc{background:url("art/ui/t_plat.webp") center/100% 100% no-repeat!important;border:0!important;border-radius:4px!important;box-shadow:0 14px 26px rgba(0,0,0,.8),0 4px 6px rgba(0,0,0,.6)!important;padding:34px 26px!important}
+body.monitor .plat .pc.win{box-shadow:0 0 0 3px #f3cf72,0 0 40px rgba(243,207,114,.5),0 12px 24px rgba(0,0,0,.75)!important}
+body.monitor .plat .pc .deck{border:1px solid #b8954588!important;border-radius:9px!important;background:radial-gradient(ellipse at center,#2a1f3d 0,#15101f 75%)!important;color:#d9bf7a!important;box-shadow:2px 2px 0 #0d0a12,3px 3px 0 #b8954544,5px 5px 0 #0d0a12,6px 6px 0 #b8954533,8px 8px 0 #0d0a12,10px 14px 18px rgba(0,0,0,.7)!important}
+body.monitor .btrack{top:26px!important;left:34px!important;gap:6px!important}
+body.monitor .M:has(.btrack) .top .turn,body.monitor .M:has(.plat) .top .turn{visibility:hidden}
+body.monitor .btrack svg{width:56px!important;height:52px!important;background:url("art/ui/t_tri.webp") center/100% 100% no-repeat;clip-path:none!important;overflow:visible!important}
+body.monitor .btrack svg path{transform:scale(.5);transform-origin:30px 34px}
+body.monitor .btrack svg path[fill^="rgba"]{opacity:0}
+body.monitor .btrack svg text{fill:#d8c48e!important;font-size:15px!important;transform:translateY(-2px);text-shadow:0 1px 2px #000}
+body.monitor .btrack svg.cur{padding:0!important;flex:none!important;background-color:transparent!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 0 8px rgba(243,207,114,.75))!important}
+body.monitor .btrack svg.cur text{fill:#1a1408!important}
+body.monitor .plat:not(.bplat) ~ .rtrack{display:none!important}
+body.monitor .rtrack i{background:url("art/ui/t_tri.webp") center/100% 100% no-repeat!important;width:54px!important;height:50px!important;color:#d8c48e!important;padding-top:18px!important;font-size:14px!important}
+body.monitor .mtoast{background:url("art/ui/t_cur.webp") center/cover no-repeat!important;border:1px solid #b89545!important;border-radius:6px!important;box-shadow:0 12px 30px rgba(0,0,0,.75)!important}
+body.monitor .mtoast{background-size:260% auto!important;background-position:center!important}
+body.monitor .bplat .pc.win{background:url("art/ui/t_plat.webp") center/100% 100% no-repeat!important}
+body.monitor .plat .pc{overflow:visible!important}
+body.monitor .plat .pc .bnr{position:absolute;top:-16px;left:-26px;width:38%;transform:rotate(6deg);pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.7));z-index:1}
+body.monitor .plat .pc>*:not(.bnr){position:relative;z-index:2}
+body.monitor .bplat .pc.win{background:url("art/ui/t_plat.webp") center/100% 100% no-repeat!important}
+
+/* 11: decks as a real pile of face-down cards */
+body.monitor .zA .rowc>.deck, body.monitor .zH .rowc>.deck{border:1px solid #b8954588!important;border-radius:9px!important;background:radial-gradient(ellipse at center,#2a1f3d 0,#15101f 75%)!important;color:#d9bf7a!important;box-shadow:2px 2px 0 #0d0a12,3px 3px 0 #b8954544,5px 5px 0 #0d0a12,6px 6px 0 #b8954533,8px 8px 0 #0d0a12,10px 14px 18px rgba(0,0,0,.7)!important;outline:1px solid #b8954533;outline-offset:-7px}
+
+body.monitor .wz, body.monitor .ac, body.monitor .card{box-shadow:0 8px 14px rgba(0,0,0,.6)!important}
+
+/* ===== battle result: stone slab (B) ===== */
+body.monitor .MX .zone:has(.tri){background:url("art/ui/t_plat.webp") center/100% 100% no-repeat!important;border:0!important;border-radius:4px!important;box-shadow:0 4px 0 #0b0d12,0 9px 0 #07080b,0 22px 34px rgba(0,0,0,.8)!important;padding:40px 90px!important}
+body.monitor .MX .zone:has(.tri) .tbl td{background:rgba(0,0,0,.28)!important}
+body.monitor .MX .zone:has(.tri) .tbl tr.win td{background:rgba(243,207,114,.18)!important}
+body.monitor .nstep{background:rgba(0,0,0,.30)!important;border-color:rgba(0,0,0,.35)!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+body.monitor .nstep.on{background:rgba(243,207,114,.12)!important;border-color:#f3cf72!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.4),0 0 18px rgba(243,207,114,.25)!important}
+body.monitor .nlist h4{color:#f3cf72}
+
+/* ===== night panel: wood (A, v2) ===== */
+body.monitor .nlist{background:linear-gradient(rgba(12,8,4,.38),rgba(12,8,4,.38)),url("art/ui/t_iron.webp") center/100% 100% no-repeat!important;border:0!important;border-radius:6px!important;box-shadow:0 10px 22px rgba(0,0,0,.7)!important;padding:78px 30px 70px!important}
+body.monitor .nlist h4{color:#f3cf72!important;font-size:22px!important;margin:0 0 4px!important;padding:6px 14px;background:rgba(10,7,4,.82);border-radius:6px;align-self:flex-start;text-shadow:0 1px 2px #000}
+body.monitor .nlist .nstep{background:rgba(14,10,6,.86)!important;border:1.5px solid rgba(214,180,110,.22)!important;color:#d8ccb0!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)!important}
+body.monitor .nlist .nstep i{border-color:#9c8a66!important}
+body.monitor .nlist .nstep span{color:#e9dfc6!important}
+body.monitor .nlist .nstep.ok{color:#f4eedd!important}
+body.monitor .nlist .nstep.on{background:rgba(40,30,12,.92)!important;border-color:#f3cf72!important;color:#fff!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.5),0 0 18px rgba(243,207,114,.3)!important}
+body.monitor .nlist .nstep.on i{border-color:#f3cf72!important}
+
+/* ===== demon fight: dungeon floor (A) ===== */
+body.monitor .MX .zone:has(>.dguide) .sub{color:#e8dec6!important;text-shadow:0 1px 3px #000,0 0 8px #000!important}
+body.monitor .MX .zone:has(>.dguide) .dres{text-shadow:0 1px 3px #000,0 0 8px #000}
+body.monitor .MX .zone:has(>.dguide) h2, body.monitor .MX .zone:has(>.dguide) .powbig{text-shadow:0 2px 4px #000,0 0 12px #000}
+body.monitor .dguide{opacity:1!important;color:#d8d2ee!important;background:rgba(0,0,0,.30);border-radius:8px;padding:12px 18px;box-shadow:inset 0 3px 8px rgba(0,0,0,.65),inset 0 -1px 0 rgba(255,255,255,.06)}
+body.monitor .dguide h6, body.monitor .dguide b{color:#ece6ff!important}
+body.monitor .MX .zone:has(>.dguide){background:linear-gradient(rgba(6,8,12,.35),rgba(6,8,12,.35)),url("art/ui/t_dfloor.webp") center/cover no-repeat!important;border:0!important;border-radius:6px!important;box-shadow:inset 0 0 40px rgba(0,0,0,.8),0 10px 22px rgba(0,0,0,.6)!important}
+
+/* ===== setup v2 ===== */
+body.monitor .M.MX>.zt+div>.zone{background:url("art/ui/t_hall.webp") center/100% 100% no-repeat!important;border:0!important;border-radius:3px!important;box-shadow:0 8px 16px rgba(0,0,0,.6)!important;padding:16px 26px!important}
+body.monitor .M.MX>.zt+div>.zone b, body.monitor .M.MX>.zt+div>.zone{color:#2e1c0e!important;text-shadow:none!important}
+body.monitor .M.MX>.zt+div>.zone .tag{background:rgba(46,28,14,.85)!important;color:#f3cf72!important;border-color:#8a6420!important}
+body.monitor .order>.zone:first-child{background:url("art/ui/t_lp.webp") center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 10px 14px rgba(0,0,0,.7));padding:40px 40px 36px!important}
+body.monitor .order>.zone:first-child .slot{background:rgba(0,0,0,.45)!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+body.monitor .order>.zone:first-child h3{color:#f3cf72!important}
+body.monitor .order>.zone.chk{background:linear-gradient(rgba(12,8,4,.38),rgba(12,8,4,.38)),url("art/ui/t_iron.webp") center/100% 100% no-repeat!important;border:0!important;border-radius:6px!important;box-shadow:0 10px 20px rgba(0,0,0,.7)!important;padding:40px 30px 36px!important;gap:0!important}
+body.monitor .order>.zone.chk>div{background:rgba(14,10,6,.86);border-radius:8px;padding:0 14px;margin:2px 0;line-height:1.75;color:#f4eedd;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+body.monitor .MX .body .ctr>.sub{color:#e8dec6!important;text-shadow:0 1px 3px #000}
+body.monitor .gate{background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),url("art/ui/tex_rock.webp") center/cover!important;border:0!important;border-radius:4px!important;box-shadow:0 12px 26px rgba(0,0,0,.8)!important;padding:40px!important;gap:30px!important}
+body.monitor .gate::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+ linear-gradient(#6b6359,#6b6359) 50% 50%/calc(100% - 190px) 26px no-repeat,
+ linear-gradient(#6b6359,#6b6359) 50% 50%/26px calc(100% - 190px) no-repeat;opacity:.0}
+body.monitor .gate i{border:0!important;background:url("art/ui/tex_flat.webp") center/cover!important;box-shadow:0 0 0 2px #14110e,0 4px 8px rgba(0,0,0,.6)!important;overflow:hidden;color:#efe6cc!important;flex-direction:column;justify-content:flex-end!important;padding-bottom:10px}
+body.monitor .gate i::before{content:"";position:absolute;inset:0;background:url("art/ui/tex_po.webp") center/132% no-repeat;border-radius:50%}
+body.monitor .gate i.c::before{background-image:url("art/ui/tex_ga.webp");background-size:136%}
+body.monitor .gate i{font-size:0!important}
+body.monitor .gate i:not(:has(b))::after{content:"پورتال";position:relative;z-index:2;font-size:17px;font-weight:800;background:rgba(12,9,6,.82);border-radius:6px;padding:2px 10px;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+body.monitor .gate i.c::after{content:"دروازهٔ شهر"!important;color:#f3cf72;font-size:19px!important}
+body.monitor .gate i b{position:absolute!important;inset:4%;width:auto!important;height:auto!important;border-radius:0!important;box-shadow:none!important;z-index:3;background-image:url("art/ui/tex_fig.webp")!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;background-blend-mode:multiply;-webkit-mask:url("art/ui/tex_fig.webp") center/contain no-repeat;mask:url("art/ui/tex_fig.webp") center/contain no-repeat;filter:brightness(1.9) saturate(1.3) drop-shadow(0 0 3px #000) drop-shadow(0 5px 5px #000)}
+body.monitor .gate i b::after{display:none}
+
+/* ===== lobby ===== */
+body.monitor .M.MX[data-s] .body.ctr>div>.zone:nth-child(1){background:url("art/ui/t_pp.webp") center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 12px 16px rgba(0,0,0,.75));padding:60px 60px!important}
+body.monitor .M.MX .body.ctr>div>.zone:nth-child(1) .sub{color:#3a2412!important;text-shadow:none!important;font-weight:800}
+body.monitor .M.MX .body.ctr>div>.zone:nth-child(1) .sub[style*="ltr"]{color:#5a1e10!important}
+body.monitor .M.MX .body.ctr>div>.zone:nth-child(1) .qr{background:#fbf7ec!important;box-shadow:0 0 0 2px #7a5a2a,0 6px 14px rgba(60,30,10,.35)!important}
+body.monitor .M.MX .body.ctr>div>.zone:nth-child(2){background:url("art/ui/t_lp.webp") center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 12px 16px rgba(0,0,0,.75));padding:46px 50px!important}
+body.monitor .M.MX .body.ctr>div>.zone:nth-child(2) h3{color:#f3cf72!important}
+body.monitor .M.MX .body.ctr>div>.zone:nth-child(2) .slot{background:rgba(0,0,0,.45)!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.6);color:#efe6cc}
+body.monitor .M.MX .body.ctr>div>.zone:nth-child(2) .chk{color:#efe6cc}
+body.monitor .M.MX .body.ctr>div>.zone:nth-child(3){background:linear-gradient(rgba(12,8,4,.38),rgba(12,8,4,.38)),url("art/ui/t_iron.webp") center/100% 100% no-repeat!important;border:0!important;border-radius:6px!important;box-shadow:0 10px 20px rgba(0,0,0,.7)!important;padding:60px 30px 50px!important}
+body.monitor .M.MX .body.ctr>div>.zone:nth-child(3)>div{background:rgba(14,10,6,.86);border-radius:8px;padding:6px 14px;color:#f4eedd;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+body.monitor .M.MX .body.ctr>div>.zone:nth-child(3) h3{color:#f3cf72!important;background:rgba(12,9,6,.82);border-radius:6px;padding:2px 10px;box-shadow:0 2px 6px rgba(0,0,0,.6);align-self:flex-start;padding:4px 14px}
+body.monitor .M.MX .body.ctr>.bigt{text-shadow:0 4px 10px #000,0 0 40px rgba(243,207,114,.35)!important}
+body.monitor .M.MX .body.ctr>.sub{color:#cfc6b0!important;text-shadow:0 1px 3px #000}
+body.monitor .M.MX .body.ctr>div:has(>.zone){gap:22px!important}
+body.monitor .M.MX .body.ctr>div>.zone{box-sizing:border-box!important}
+body.monitor .M.MX .body.ctr>div>.zone:nth-child(1){width:560px!important}
+body.monitor .M.MX .body.ctr>div>.zone:nth-child(2){width:680px!important}
+body.monitor .M.MX .body.ctr>div>.zone:nth-child(3){width:500px!important}
+body.monitor #stage>.M.MX{background:url("art/ui/t_table.webp") center/cover no-repeat!important}
+
+/* ===== final ===== */
+body.monitor .M.MX .zone:has(.bigt):has(.tbl){background:url("art/ui/t_proc.webp") center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 16px 22px rgba(0,0,0,.8));padding:70px 120px 120px!important;margin:10px 40px}
+body.monitor .M.MX .zone:has(.tbl) .sub{color:#4a2e16!important;text-shadow:none!important;font-weight:800}
+body.monitor .M.MX .zone:has(.tbl) .bigt{color:#3a2210!important;text-shadow:0 1px 0 rgba(255,240,210,.5)!important;font-size:84px!important}
+body.monitor .M.MX .zone:has(.tbl) .bigt span{text-shadow:0 0 1px #2a180a,0 1px 2px rgba(40,20,5,.8)!important;-webkit-text-stroke:1.2px #2a180a}
+body.monitor .M.MX .zone:has(.tbl) .tbl th{color:#5a3a1c!important}
+body.monitor .M.MX .zone:has(.tbl) .tbl td{background:rgba(70,40,15,.10)!important;border-color:rgba(90,58,28,.35)!important;color:#2e1c0e!important}
+body.monitor .M.MX .zone:has(.tbl) .tbl td.gold, body.monitor .M.MX .zone:has(.tbl) .tbl td .gold{color:#7a4a08!important}
+body.monitor .M.MX .zone:has(.tbl) .tbl td[style*="ff8a7a"]{color:#9a1e12!important}
+body.monitor .M.MX .zone:has(.tbl) .tbl tr.win td{background:rgba(190,140,40,.28)!important;border-color:#8a6420!important}
+body.monitor .M.MX .zone:has(.tbl) .tbl .nmd i{box-shadow:0 0 0 2px rgba(40,20,5,.6)}
+
+/* ===== player bar fix ===== */
+body.monitor .M:not(.MX)>.pbar{align-self:end!important;align-items:end!important}
+body.monitor .M:not(.MX){grid-template-rows:96px 330px 350px minmax(0,1fr)!important}
+
+/* ===== academy centred, wood-panel icons ===== */
+body.monitor .zA{padding-bottom:14px!important}
+body.monitor .zA .zt{margin-bottom:0!important}
+body.monitor .zA .rowc{align-items:center!important;min-height:0;margin-top:-21px!important}
+body.monitor .zA .stk{position:relative}
+body.monitor .zA .stk .cl{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;background:rgba(10,7,4,.85);color:#f3cf72!important;font-size:15px!important;font-weight:800;padding:2px 12px;border-radius:5px;border:1px solid #b8954588;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+body.monitor .dside .cur .dpool>div>.svi{background:radial-gradient(circle,rgba(16,11,6,.92) 62%,rgba(16,11,6,0) 72%);border-radius:50%;padding:10px;box-shadow:0 0 0 2px rgba(184,149,69,.7),0 3px 8px rgba(0,0,0,.6);box-sizing:content-box}
+
+/* ===== overlays ===== */
+body.monitor .ovl{background:radial-gradient(ellipse at center,rgba(4,4,8,.55),rgba(4,4,8,.86))!important}
+/* die: rolled into a velvet dice tray */
+body.monitor .dfx{background:radial-gradient(ellipse at center,rgba(4,4,8,.45),rgba(4,4,8,.8))!important}
+body.monitor .dfx .dfx-b{background:url("art/ui/t_cur.webp") center/100% 100% no-repeat!important;border:0!important;border-radius:8px!important;box-shadow:0 18px 40px rgba(0,0,0,.85)!important;padding:70px 110px 60px!important}
+body.monitor .dfx .dfx-lab{opacity:1!important;color:#f3e3b8!important;background:rgba(10,6,16,.82);border-radius:6px;padding:4px 18px;border:1px solid #b8954566;text-shadow:0 1px 2px #000}
+/* crystal duel: the same velvet tray, rows on dark beds */
+body.monitor .ovl .zone:has(.tbl){background:url("art/ui/t_cur.webp") center/100% 100% no-repeat!important;border:0!important;border-radius:8px!important;box-shadow:0 20px 60px rgba(0,0,0,.85)!important;padding:80px 110px 70px!important}
+body.monitor .ovl .zone:has(.tbl) .tbl td{background:rgba(10,6,16,.78)!important;border-color:rgba(184,149,69,.35)!important;color:#efe6cc}
+body.monitor .ovl .zone:has(.tbl) .tbl tr.win td{background:rgba(60,44,12,.88)!important;border-color:#f3cf72!important}
+body.monitor .ovl .zone:has(.tbl) .tbl th{color:#e3d3a8!important;text-shadow:0 1px 3px #000}
+body.monitor .ovl .zone:has(.tbl) .sub{color:#efe6cc!important;background:rgba(10,6,16,.78);padding:4px 16px;border-radius:6px}
+body.monitor .ovl .zone:has(.tbl) .die6{background:#f4efe2!important;color:#1d1530!important;border:0!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 3px 6px rgba(0,0,0,.6)}
+body.monitor .ovl h2{text-shadow:0 2px 6px #000}
+/* challenge result: on parchment like the challenge notes */
+body.monitor .ovl .zone:has(.bars){background:url("art/ui/t_pp.webp") center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 18px 24px rgba(0,0,0,.85));padding:70px 110px!important}
+body.monitor .ovl .zone:has(.bars) h2{color:#5a1e10!important;text-shadow:none!important}
+body.monitor .ovl .zone:has(.bars)>div{color:#2e1c0e!important}
+body.monitor .ovl .zone:has(.bars) .bar .tr{background:rgba(60,35,12,.16)!important;box-shadow:inset 0 2px 4px rgba(60,35,12,.35)}
+body.monitor .ovl .zone:has(.bars) .bar .tr b{box-shadow:inset 0 0 0 2px rgba(40,20,5,.35)}
+body.monitor .ovl .zone:has(.bars) .banner{background:rgba(46,28,14,.88)!important;border-color:#8a6420!important;color:#f3cf72!important}
+/* breach: dungeon floor with a red glow */
+body.monitor .banner:not([style]){background:linear-gradient(rgba(20,4,4,.55),rgba(20,4,4,.55)),url("art/ui/t_dfloor.webp") center/cover!important;border:2px solid #b3261e!important;border-radius:6px!important;box-shadow:inset 0 0 40px rgba(226,59,59,.45),0 0 26px rgba(226,59,59,.35),0 10px 20px rgba(0,0,0,.7)!important;color:#ffe2dc!important;text-shadow:0 1px 3px #000}
+
+/* ===== night track challenge tokens ===== */
+body.monitor .M .nt{background:url(art/ui/t_sock2.webp) center/100% 100% no-repeat!important;font-size:27px!important;padding-top:0!important;justify-content:center!important}
+body.monitor .M .nt small{font-size:17px!important;margin-top:1px!important}
+body.monitor .M .nights .nt.cur::before{background:url(art/ui/t_sock2.webp) center/100% 100% no-repeat!important}
+body.monitor .M .nt:has(.chtok){font-size:0!important;position:relative}
+body.monitor .M .nt>.chtok{position:absolute;left:50%;top:50%;height:60px!important;width:auto!important;margin:0!important}
+body.monitor .M .nt>.chtok.up{transform:translate(-50%,-50%) rotate(-90deg)}
+body.monitor .M .nt>.chtok.dn{transform:translate(-50%,-50%) rotate(90deg)}
+body.monitor .M .nt:has(.chtok) small{position:absolute;left:4px;top:2px;z-index:2;margin:0!important;font-size:15px!important;color:#e9d9a8!important;text-shadow:0 0 3px #000,0 0 3px #000}
+body.monitor .M .nt .nn{font-weight:800}
+body.monitor .M .nt:has(.chtok) .nn{position:absolute;right:0;top:-2px;z-index:3;font-size:15px;line-height:1;padding:2px 5px;border-radius:6px;background:rgba(10,8,6,.88);color:#f3cf72;box-shadow:0 1px 3px #000}
+body.monitor .M .nt:has(.chtok) small{left:0!important;top:-2px!important;padding:2px 4px;border-radius:6px;background:rgba(10,8,6,.88)}
+body.monitor .M .nt:has(.chtok) small:empty{display:none}
+body.monitor .M .nt:has(.chtok) .nn{right:auto!important;left:50%;top:2px!important;transform:translateX(-50%)}
+body.monitor .M .nt:has(.chtok) small{left:50%!important;top:auto!important;bottom:2px;transform:translateX(-50%);z-index:3;font-size:13px!important}
+body.monitor .M .nt:has(.chtok) .nn{left:auto!important;right:0!important;top:50%!important;transform:translateY(-50%)!important}
+body.monitor .M .nt:has(.chtok) small{left:0!important;bottom:auto!important;top:50%!important;transform:translateY(-50%)!important}
+
+/* ===== goblin figure + animations ===== */
+body.monitor .zG h3{display:none!important}
+body.monitor .zG .gh{width:300px!important;height:330px!important;margin-top:-60px;margin-bottom:-6px;background:url("art/ui/t_gob_still.webp") center bottom/contain no-repeat;filter:drop-shadow(-3px 6px 5px rgba(0,0,0,.75))}
+body.monitor .wz, body.monitor .ac, body.monitor .card{box-shadow:0 8px 14px rgba(0,0,0,.6)!important}
+#gobv{position:fixed;z-index:50;pointer-events:none;object-fit:contain;object-position:center bottom;filter:drop-shadow(-3px 6px 5px rgba(0,0,0,.75));display:none}
+body.gplay .zG .gh{background-image:none!important}
+
+/* ===== phone ===== */
+body.phone #stage>.P{background:#15130f!important;border-style:solid;border-width:20px 14px;border-image:url("art/ui/p_lpfull.webp") 110 80 fill/20px 14px stretch;padding-left:6px!important;padding-right:6px!important;box-sizing:border-box}
+/* header = carved stone ledge */
+body.phone .ph{background:rgba(0,0,0,.35);margin:-8px 0 6px;padding:8px 14px;border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.65)}
+body.phone .ph b{color:#f4ecd6;text-shadow:0 1px 3px #000}
+body.phone .ph .fs{color:#f3cf72;text-shadow:0 1px 3px #000}
+body.phone .ph .hs{box-shadow:0 0 0 2px #14110e,0 0 0 3px #b89545,0 3px 6px rgba(0,0,0,.7)}
+body.phone .fab{background:radial-gradient(circle,#1a140c 60%,#0d0a06)!important;box-shadow:0 0 0 2px #b89545,0 3px 8px rgba(0,0,0,.7)!important;color:#f3cf72!important}
+body.phone .fab.dice{box-shadow:0 0 0 2px #b89545,0 0 18px 4px rgba(170,120,255,.7)!important}
+body.phone .fab.dunon{box-shadow:0 0 0 2px #4fc08d,0 0 20px 6px rgba(79,192,141,.8)!important}
+/* stored resources = slots cut into the stone */
+body.phone .pres div{background:rgba(6,8,12,.55)!important;border:0!important;border-radius:10px!important;box-shadow:inset 0 3px 7px rgba(0,0,0,.85),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)!important;color:#f1e9d2!important}
+body.phone .pres small{color:#cbbf9f}
+body.phone .pool{background:transparent!important;border:0!important;color:#f3cf72;text-shadow:0 1px 3px #000}
+/* bottom bar = black stitched leather */
+body.phone .nav{background:url("art/ui/p_pl.webp") center/100% 100% no-repeat!important;border:0!important;border-radius:6px;margin:6px 0 -6px;padding:8px 12px!important;box-shadow:0 -4px 12px rgba(0,0,0,.6)}
+body.phone .nav .tb{color:#cfc6ad!important;background:transparent!important;border:0!important;border-radius:10px}
+body.phone .nav .tb.on{color:#f3cf72!important;background:rgba(0,0,0,.5)!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.8),0 0 0 1px #b8954588!important}
+/* buttons = dark wooden plaques */
+body.phone .btn:not(.off){background:linear-gradient(rgba(10,6,3,.45),rgba(10,6,3,.45)),url("art/ui/p_wood.webp") center/cover!important;color:#f6e7bf!important;border:0!important;border-radius:8px!important;box-shadow:0 0 0 1.5px #6b4a22,0 5px 12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,220,150,.15)!important;text-shadow:0 1px 3px #000}
+body.phone .btn.off{background:rgba(6,8,12,.45)!important;border:1.5px dashed #5a5246!important;color:#8d8576!important;border-radius:8px!important}
+body.phone .lbl,body.phone .hint{color:#ded4bb!important;text-shadow:0 1px 3px #000}
+body.phone .pmsg{background:url("art/ui/p_wood.webp") center/cover!important;color:#f6e7bf!important;border:0!important;box-shadow:0 0 0 1.5px #6b4a22,0 6px 14px rgba(0,0,0,.7)!important;border-radius:8px!important}
+body.phone .nav .tb .svi{width:32px!important;height:32px!important;filter:drop-shadow(0 1px 2px #000)}
+body.phone .nav .tb.on .svi{filter:drop-shadow(0 0 6px rgba(243,207,114,.8)) sepia(.6) saturate(2.2) brightness(1.05)}
+body.phone .fab .svi{width:34px!important;height:34px!important}
+body.phone .btn.buyb:not(.off){background:linear-gradient(rgba(255,196,80,.30),rgba(120,70,10,.30)),url("art/ui/p_wood.webp") center/cover!important;box-shadow:0 0 0 2px #e0b552,0 0 14px rgba(243,207,114,.55),0 5px 12px rgba(0,0,0,.7)!important;color:#fff3d0!important}
+body.phone .pres .svi,body.phone .pool .svi{width:32px!important;height:32px!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))}
+body.phone .pres div{font-size:21px!important}
+body.phone .btn.swpb:not(.off){background:rgba(0,0,0,.28)!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)!important;border:1px solid rgba(184,149,69,.28)!important;color:#a99f88!important;font-weight:700!important;text-shadow:none!important}
+body.phone .btn.swpb .svi{width:20px!important;height:20px!important;opacity:.7;filter:saturate(.5)}
+body.phone .fab.dice{background:none!important;box-shadow:none!important;border:0!important}
+body.phone .fab.dice .svi{width:44px!important;height:44px!important;filter:brightness(1.6) drop-shadow(0 0 6px rgba(190,150,255,.9)) drop-shadow(0 2px 3px #000)}
+body.phone .fab.dice.used .svi{filter:brightness(.8) drop-shadow(0 2px 3px #000)}
+body.phone .fab:not(.dice){background:#080808!important;box-shadow:0 3px 8px rgba(0,0,0,.7)!important;border:0!important}
+body.phone .fab.dunon{box-shadow:0 0 14px 4px rgba(243,207,114,.7)!important}
+body.phone .fab:not(.dice) .svi{width:44px!important;height:44px!important}
+/* personal board = the printed brown board: wooden board, black trays with gold rims */
+body.phone .subt{background:rgba(0,0,0,.35)!important;border:0!important;border-radius:8px!important}
+body.phone .subt span{color:#cfc6ad!important}body.phone .subt span.on{background:rgba(243,207,114,.16)!important;color:#f3cf72!important;box-shadow:inset 0 0 0 1px #b8954588}
+body.phone .pboard .pbox{background:linear-gradient(#0d0b0f,#151218)!important;border:2px solid #8a6a2a!important;border-radius:8px!important;box-shadow:inset 0 3px 8px rgba(0,0,0,.9),0 2px 0 rgba(255,220,150,.08)!important}
+body.phone .pboard .pbox h5{color:#e0b552!important}
+body.phone .pwand .wandc{display:block;width:100%;border-radius:8%/16%;margin:6px 0;box-shadow:0 4px 10px rgba(0,0,0,.6)}
+body.phone .oct{background:#0d0b0f!important;border-color:#b89545!important}
+
+body.phone .pboard{background:linear-gradient(rgba(30,16,6,.15),rgba(30,16,6,.15)),url("art/ui/p_gob.webp") center/cover;border-radius:10px;padding:10px 8px;margin:6px 0;box-shadow:0 6px 14px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,220,150,.12)}
+body.phone .pboard .pbox{margin:0 0 9px!important}
+body.phone .pgob{background:linear-gradient(rgba(20,10,4,.35),rgba(20,10,4,.35)),url("art/ui/p_gob.webp") center/cover!important;border:none!important;box-shadow:0 5px 12px rgba(0,0,0,.7)!important}
+body.phone .pgob h5{color:#f0d79a!important;text-shadow:0 1px 3px #000}
+body.phone .pboard{flex:1 1 0;min-height:0;overflow-y:auto;scrollbar-width:none}
+body.phone .P:has(.pboard)>.nav{margin-top:auto}
+body.phone .pboard .oct{background:#0a090c!important;border:2px solid #8a6a2a!important;box-shadow:inset 0 3px 8px #000!important}
+body.phone .pboard .tslots i{background:#0a090c!important;border:2px solid #8a6a2a!important;box-shadow:inset 0 3px 8px #000!important}
+body.phone .pboard .tslots i.e{border-style:dashed!important;border-color:rgba(138,106,42,.6)!important}
+body.phone .gobrow{display:flex;direction:ltr;align-items:center;gap:8px}
+body.phone .gobrow .gbi{flex:none;display:flex}
+body.phone .gobrow .gbi .svi{width:48px!important;height:48px!important}
+body.phone .gobrow .gbi.bt .svi{width:34px!important;height:34px!important}
+body.phone .gobrow .btn{flex:1;margin:0!important;padding:8px 6px!important;display:flex;justify-content:center;align-items:center;gap:6px;direction:ltr}
+body.phone .gobrow .btn .svi{width:28px!important;height:28px!important}
+body.phone .pboard{background:none!important;box-shadow:none!important;padding:0 2px!important}
+body.phone .pboard .pbox{background:none!important;border:none!important;box-shadow:none!important;padding:8px 6px!important;border-bottom:1px dashed rgba(200,170,110,.25)!important;border-radius:0!important}
+body.phone .pboard .pbox:last-child{border-bottom:none!important}
+body.phone .pboard .oct,body.phone .pboard .tslots i,body.phone .pboard .tslots i.e{background:radial-gradient(ellipse at 50% 35%,#0c0a08 0,#17130f 70%,#211b15 100%)!important;border:1.5px dashed rgba(190,160,105,.45)!important;box-shadow:inset 0 5px 10px rgba(0,0,0,.95),inset 0 -1px 2px rgba(255,230,180,.08),0 1px 0 rgba(255,230,180,.1)!important}
+body.phone .pboard .grp3 span{background:rgba(0,0,0,.35)!important;border-color:rgba(190,160,105,.35)!important}
+body.phone .pstat{display:flex!important;justify-content:space-between;align-items:center;gap:2px;flex-wrap:nowrap}
+body.phone .pstat span{display:flex;align-items:center;gap:3px;font-weight:800;font-size:17px;color:#efe4c8;background:none!important;border:none!important;padding:0!important}
+body.phone .pstat .svi{width:30px!important;height:30px!important}
+body.phone .pboard .oct{background:rgba(190,160,105,.4)!important;border:none!important;box-shadow:none!important}
+body.phone .pboard .oct::before{background:radial-gradient(ellipse at 50% 30%,#090807 0,#14110d 65%,#1f1a14 100%)!important}
+body.phone .pwand .wandc{border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 4px 5px rgba(0,0,0,.8));margin:10px auto 8px!important;width:92%!important}
+body.phone .pboard .oct{width:96px!important;height:86px!important;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)!important}
+body.phone .pboard .oct .itok{position:absolute!important;inset:0;width:100%;height:100%;padding:0!important;z-index:2}
+body.phone .pboard .oct.has::before{display:none}
+body.phone .pwand .wrow{display:flex;align-items:center;gap:8px}
+body.phone .pwand .wrow>span{white-space:nowrap;font-size:15px}
+body.phone .pwand .wrow .dfaces{flex:1;margin:0!important}
+body.phone .pstat{gap:10px!important}
+body.phone .pstat .pslice{flex:1;display:flex;justify-content:space-around;align-items:center;background:rgba(8,6,5,.78);border:1px solid rgba(190,160,105,.25);border-radius:10px;padding:7px 4px;box-shadow:inset 0 2px 6px rgba(0,0,0,.8)}
+body.phone .pstat .pslice span{color:#fff!important;font-size:16px!important;gap:4px!important}
+body.phone .pstat .svi{width:26px!important;height:26px!important}
+body.phone .pboard{padding-bottom:0!important}
+body.phone .pboard .pstat{margin-bottom:0!important;padding-bottom:2px!important;border-bottom:none!important}
+body.phone .pboard .pitems{position:relative}
+body.phone .pboard .pitems .octs{justify-content:flex-end!important;margin-top:-26px!important;gap:10px!important}
+body.phone .pboard .pitems .oct{width:118px!important;height:106px!important}
+body.phone .pboard .oplus{position:absolute;right:10px;top:40px;width:56px;height:56px;cursor:pointer}
+body.phone .pboard .oplus svg{width:100%;height:100%;display:block}
+/* ===== remaining screens (2026-12-09): each screen's material fits its theme ===== */
+/* dungeon: map on the dungeon floor, bronze view arrows */
+body.phone[data-scr=dun] .pmap.big{background:url("art/ui/t_dfloor.webp") center/cover!important;border:2px solid #5d4c33!important;border-radius:6px!important;box-shadow:inset 0 0 34px rgba(0,0,0,.9),0 6px 14px rgba(0,0,0,.75)!important}
+body.phone[data-scr=dun] .mvo{background:radial-gradient(circle at 40% 35%,#4a3a26,#1c140c 75%)!important;border:2px solid #b8954f!important;color:#f3d48a!important;box-shadow:0 3px 8px rgba(0,0,0,.8)!important;border-radius:50%!important}
+body.phone[data-scr=dun] .mvo.me{border-radius:6px!important;background:linear-gradient(#3a2c1c,#1a120a)!important;font-size:12px!important}
+body.phone[data-scr=dun] .pool.dres span{background:radial-gradient(ellipse at 50% 35%,#0c0a08,#17130f 70%,#211b15)!important;border:1.5px dashed rgba(190,160,105,.45)!important;border-radius:10px;padding:5px 14px!important;box-shadow:inset 0 4px 9px rgba(0,0,0,.9)!important}
+/* demon fight: dungeon floor inside the leather bag */
+body.phone[data-scr=fight] #stage>.P{border-image:url("art/ui/p_lpfull.webp") 110 80/20px 14px stretch!important;background:url("art/ui/t_dfloor.webp") center/cover #100c08!important}
+body.phone[data-scr=fight] .pbox,body.phone[data-scr=fight] .pmsg:not(.gold){background:rgba(8,6,4,.86)!important;border:1.5px solid rgba(190,160,105,.35)!important}
+body.phone[data-scr=fight] .lbl{background:rgba(8,6,4,.78);padding:3px 10px;border-radius:6px;align-self:center}
+/* wizard battle: the card stands on a raised stone plinth (stone = battle only) */
+body.phone[data-scr=battle] .zoom{background:url("art/ui/t_plat.webp") center/100% 100%!important;border-radius:4px;padding:16px 20px 18px!important;box-shadow:0 4px 0 #0b0d12,0 9px 0 #07080b,0 20px 28px rgba(0,0,0,.85)!important;margin-bottom:12px!important}
+body.phone[data-scr=battle] .zoom.del{filter:grayscale(.6) brightness(.7)}
+/* night: iron-bound oak plaque like the monitor night panel */
+body.phone[data-scr=night] .ctr{background:url("art/ui/t_iron.webp") center/cover!important;margin:40px 4px!important;border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.85),inset 0 0 0 9999px rgba(10,6,3,.45)!important;padding:28px 18px!important;flex:0 0 auto!important;align-self:stretch}
+body.phone[data-scr=night] .ctr .lbl{color:#f1e6cc!important}
+/* end of turn: each resource on a sunken leather hole like the board */
+body.phone[data-scr=end] .pbox{background:none!important;border:none!important;box-shadow:none!important;padding:0!important}
+body.phone[data-scr=end] .slotsr{background:radial-gradient(ellipse at 50% 35%,#0c0a08,#17130f 70%,#211b15)!important;border:1.5px dashed rgba(190,160,105,.4)!important;border-radius:12px;padding:12px 12px!important;margin:0 0 10px!important;box-shadow:inset 0 5px 10px rgba(0,0,0,.95)!important;color:#efe4c8}
+/* lobby: name in a sunken slot, settings on a dark wood panel */
+body.phone[data-scr=lobby] .inp{background:radial-gradient(ellipse at 50% 35%,#0c0a08,#17130f 70%,#211b15)!important;border:1.5px dashed rgba(190,160,105,.5)!important;color:#f3e7c9!important;box-shadow:inset 0 5px 10px rgba(0,0,0,.95)!important}
+body.phone[data-scr=lobby] .hc i{box-shadow:0 3px 6px rgba(0,0,0,.8),inset 0 -4px 6px rgba(0,0,0,.35),inset 0 3px 5px rgba(255,255,255,.3)!important;border:2px solid #2a2016!important}
+body.phone[data-scr=lobby] .hc i.sel{border-color:#f3cf72!important;box-shadow:0 0 0 3px #f3cf72,0 3px 8px rgba(0,0,0,.8)!important}
+body.phone[data-scr=lobby] .pbox{background:url("art/ui/p_wood.webp") center/cover!important;border:0!important;box-shadow:0 8px 18px rgba(0,0,0,.8),inset 0 0 0 9999px rgba(12,7,3,.55)!important;border-radius:6px!important}
+body.phone[data-scr=lobby] .pbox h5,body.phone[data-scr=lobby] .pbox h4{color:#f3cf72!important}
+/* start cell: the city-gate tile as in the dungeon (rock, carved portals, gate in the centre) */
+body.phone[data-scr=cell] .pgate{background:url("art/ui/p_rock.webp") center/cover!important;border:2px solid #5d4c33!important;border-radius:6px!important;box-shadow:inset 0 0 30px rgba(0,0,0,.85),0 6px 14px rgba(0,0,0,.75)!important;padding:14px!important}
+body.phone[data-scr=cell] .pgate i{background:url("art/ui/p_portal.webp") center/112% no-repeat!important;border:2px solid rgba(20,14,8,.9)!important;color:#efe2c4!important;font-size:0!important;box-shadow:0 4px 8px rgba(0,0,0,.8)!important;position:relative}
+body.phone[data-scr=cell] .pgate i.c{background:url("art/ui/p_gate.webp") center/112% no-repeat!important;font-size:0!important}
+body.phone[data-scr=cell] .pgate i.sel{box-shadow:0 0 0 4px #f3cf72,0 0 18px #f3cf72!important}
+body.phone[data-scr=cell] .pgate i[style*="border-color"]{box-shadow:0 0 0 4px currentColor!important}
+body.phone[data-scr=cell] .pbox{background:rgba(8,6,4,.8)!important}
+body.phone[data-scr=fight] .frow{display:flex;flex-direction:column;gap:8px;align-items:stretch;flex:1 0 auto;margin:2px 0 8px}
+body.phone[data-scr=fight] .frow .pbox{margin:0!important;flex:0 0 auto}
+body.phone[data-scr=fight] .fdc{flex:1 1 250px;min-height:250px;display:flex;justify-content:center}
+body.phone[data-scr=fight] .fdc .dc{height:100%;width:auto;filter:drop-shadow(0 8px 12px rgba(0,0,0,.8))}
+/* final: proclamation parchment (as the monitor's final screen), dark ink */
+body.phone[data-scr=final] .fproc{background:url("art/ui/t_pp.webp") center/100% 100% no-repeat;padding:44px 34px 50px;margin:10px 0;filter:drop-shadow(0 10px 18px rgba(0,0,0,.8))}
+body.phone[data-scr=final] .fproc,body.phone[data-scr=final] .fproc *{color:#3a2412!important;text-shadow:none!important}
+body.phone[data-scr=final] .fproc .bigr{font-size:52px!important;color:#5a1d10!important}
+body.phone[data-scr=final] .fproc .pbox{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+body.phone[data-scr=final] .fproc .kv{border-bottom:1px solid rgba(90,55,25,.35)!important;display:flex;align-items:center;gap:6px;font-weight:800;padding:9px 0!important}
+body.phone[data-scr=final] .fproc .kv b{margin-inline-start:auto}
+body.phone[data-scr=final] .fproc .kv b.neg{color:#9a1f12!important}
+body.phone[data-scr=final] .fproc .svi{width:24px!important;height:24px!important}
+body.phone[data-scr=final] .fproc .bigr .svi{width:46px!important;height:46px!important}
+body.phone[data-scr=fight] #stage>.P{overflow-y:auto!important}
+body.phone .pstat .lic{width:26px;height:26px;display:block}
+/* «...» items window (2026-12-09) */
+.iwin{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center}
+.iwb{background:#2a1d14;border:1px solid #6b5234;border-radius:12px;padding:14px 16px;box-shadow:0 10px 30px #000;max-width:86vw}
+.iwb h5{margin:0 0 10px;color:#ded4bb;text-align:center}
+.iwl{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.iwi{display:flex;flex-direction:column;align-items:center;gap:6px;width:104px;color:#ded4bb;font-size:13px;text-align:center}
+.iwi .itok{width:92px;height:auto}
+body.phone .pboard .oct.pick{background:#f3cf72!important;cursor:pointer;animation:ipk .9s ease-in-out infinite alternate}
+@keyframes ipk{to{background:rgba(243,207,114,.35)}}
+.ipk{color:#f3cf72;text-align:center;margin-top:6px}
+body.phone .pboard .oct.pick .itok{animation:ipk2 .9s ease-in-out infinite alternate}
+@keyframes ipk2{to{opacity:.45;transform:scale(.92)}}

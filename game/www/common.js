@@ -38,9 +38,9 @@ function stripH(s) {
   if (!s) return '<div class="nodun"></div>';
   let o = '';
   for (let i = 0; i < (s.step || 0); i++) o += sv('step');
-  if (s.run) o += '<span>دویدن</span>';
-  if (s.tele) o += '<span>تله‌پورت</span>';
-  if (s.eye) o += '<span>چشم سوم</span>';
+  if (s.run) o += sv('run');
+  if (s.tele) o += sv('tele');
+  if (s.eye) o += sv('eye');
   if (s.ft === 't') o += sv('torch'); else if (s.ft === 'a') o += sv('torch') + '/' + sv('pick');
   return `<div class="dun">${o}</div>`;
 }
@@ -77,9 +77,12 @@ function wcard(id, tok = 0, o = {}) {
   const t = TN[w.t] || ['', ''];
   return `<div class="wz g${w.g} ${o.cls || ''}" data-k="w-${esc(id)}${o.k || ''}" ${o.attr || ''}>${tok ? `<div class="mk">${fa(tok)}-</div>` : ''}${w.g !== 'N' ? `<div class="def ${m ? 'hit' : ''}">${fa(d)}${m ? `<s>${fa(w.d)}</s>` : ''}</div>` : ''}<div class="lv">${'<i></i>'.repeat(w.L)}</div><div class="wmid"><div class="pw">${fa(w.p)}</div></div><div class="we">${t[0] ? `<i class="wt">${t[0]} ${t[1]}</i>` : ''}${esc(w.g === 'N' ? 'جادوگر نوآموز' : w.txt)}</div><div class="wid">${esc(w.id)}</div></div>`;
 }
+// challenge markers = Farshad's printed octagonal tokens (tokens/sheet.png)
+const CHA = new Set(['e_removed', 'e_coin', 'e_scroll', 'e_ess', 'e_ups', 'l_chest', 'l_wiz3', 'l_magic4', 'l_wiz', 'f_hunt']);
+const chalImg = (k, h) => CHA.has(k) ? `<img class="chtok ${RU.challenges[k] && RU.challenges[k].dir === 'min' ? 'dn' : 'up'}" src="${artU('chal/' + k + '.webp')}" style="height:${h}px;width:auto;vertical-align:middle;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))">` : '◎';
 function nightsH(G) {
   let o = '';
-  for (let n = 1; n <= G.cfg.nights; n++) { const b = G.battleNights.includes(n), c = G.chal[n]; o += `<div class="nt ${n < G.night ? 'past' : ''} ${n === G.night ? 'cur' : ''}">${fa(n)}<small>${b ? '⚔' : ''}${c ? '◎' : ''}</small></div>`; }
+  for (let n = 1; n <= G.cfg.nights; n++) { const b = G.battleNights.includes(n), c = G.chal[n]; o += `<div class="nt ${n < G.night ? 'past' : ''} ${n === G.night ? 'cur' : ''}"><b class="nn">${fa(n)}</b><small>${b ? '⚔' : ''}</small>${c ? chalImg(c, 30) : ''}</div>`; }
   return `<div class="nights">${o}</div>`;
 }
 const pColor = (G, id) => G.players[id].color;
@@ -89,11 +92,22 @@ const TS = 250;
 const parseN = n => { const [a, b] = n.split('|'); return [a.split(',').map(Number), b.split(',').map(Number)]; };
 function nodeXY(n) { const [pos, c] = parseN(n), k = TS / TL.S, q = TL.ctr(c); return [pos[1] * TS + q[0] * k, pos[0] * TS + q[1] * k]; }
 const tileOf = n => n.split('|')[0];
-function demTok(x, y, c, r, lv) { const art = ART.pieces && lv && ART.pieces['dem' + lv]; if (art) return `<image href="${artU(art)}" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}"/>`; return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#1a0a0a" stroke-width="2.5"/>${TL.icon('daemon-skull', x, y + .5, r * 1.45, '#1a0a0a')}`; }
+function demTok(x, y, c, r, lv) { const ND = typeof NDEM !== 'undefined' && lv && NDEM[lv];
+  if (ND && TEX['ndem' + lv]) { const h = r * [0, 2.3, 2.6, 2.8][lv], w = ND[3] ? r * ND[3] : Math.min(h / ND[1], r * 3.2), hh = w * ND[1], fy = ND[2] || 1, oy = ND[2] ? r * .3 : r * .22, fid = 'dbt' + (window.__dbt = (window.__dbt || 0) + 1);
+    return `<defs><filter id="${fid}" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceGraphic" result="lit"><feFuncR type="linear" slope="1.35"/><feFuncG type="linear" slope="1.35"/><feFuncB type="linear" slope="1.35"/></feComponentTransfer><feFlood flood-color="${c}"/><feComposite in2="SourceAlpha" operator="in" result="col"/><feBlend in="col" in2="lit" mode="multiply"/></filter></defs><circle cx="${x}" cy="${y + 1.5}" r="${r * 1.04}" fill="rgba(0,0,0,.6)" style="filter:blur(2px)"/><image href="${TEX.nbase}" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" filter="url(#${fid})"/><image href="${TEX['ndem' + lv]}" x="${(x - ND[0] * w).toFixed(1)}" y="${(y + oy - fy * hh).toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" style="filter:drop-shadow(-2px 3px 2px rgba(0,0,0,.6))"/>`; }
+  if (typeof TEX !== 'undefined' && TEX.dem) return `<image href="${TEX.dem}" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}"/>` + (lv ? `<circle cx="${x}" cy="${y}" r="${r - 1.5}" fill="none" stroke="${c}" stroke-width="4" style="filter:drop-shadow(0 0 4px ${c})"/>` : ''); const art = ART.pieces && lv && ART.pieces['dem' + lv]; if (art) return `<image href="${artU(art)}" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}"/>`; return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#1a0a0a" stroke-width="2.5"/>${TL.icon('daemon-skull', x, y + .5, r * 1.45, '#1a0a0a')}`; }
 // a player's figure; art from the editor (art.pieces['fig_<house>']) replaces the drawn disc; blink = the phone owner's own figure
 function figure(x, y, c, me, id, blink, house) {
   const art = ART.pieces && house && ART.pieces['fig_' + house];
-  const body = art ? `<image href="${artU(art)}" x="-22" y="-22" width="44" height="44"/>` : `<circle r="17" fill="${c}" stroke="#000" stroke-width="4"/><circle r="17" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/>`;
+  const NF = typeof NFIG !== 'undefined' && house && NFIG[house];
+  if (NF && TEX['nfig_' + house]) { const h = 67, w = h / NF[1];
+    const fb = `<defs><filter id="bt${id}" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceGraphic" result="lit"><feFuncR type="linear" slope="1.35"/><feFuncG type="linear" slope="1.35"/><feFuncB type="linear" slope="1.35"/></feComponentTransfer><feFlood flood-color="${c}"/><feComposite in2="SourceAlpha" operator="in" result="col"/><feBlend in="col" in2="lit" mode="multiply"/></filter></defs><circle r="21" cy="2" fill="rgba(0,0,0,.6)" style="filter:blur(2px)"/><image href="${TEX.nbase}" x="-20" y="-20" width="40" height="40" filter="url(#bt${id})"/><image href="${TEX['nfig_' + house]}" x="${(-NF[0] * w).toFixed(1)}" y="${(4 - h).toFixed(1)}" width="${w.toFixed(1)}" height="${h}" style="filter:drop-shadow(-2px 3px 2px rgba(0,0,0,.6))"/>`;
+    return `<g class="fig"${id != null ? ` data-fig="${id}"` : ''} style="transform:translate(${x}px,${y}px)"><g class="figin"><g class="${blink ? 'meblink' : ''}">${fb}</g></g></g>`; }
+  const FA = typeof FIGA !== 'undefined' && house && FIGA[house];
+  if (FA && TEX['fig_' + house]) { const w = 40 / FA[2], h = w * FA[3];
+    const fb = `<ellipse cx="0" cy="5" rx="19" ry="8" fill="rgba(0,0,0,.55)" filter="blur(1.5px)"/><image href="${TEX['fig_' + house]}" x="${(-FA[0] * w).toFixed(1)}" y="${(4 - FA[1] * h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" style="filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))"/>`;
+    return `<g class="fig"${id != null ? ` data-fig="${id}"` : ''} style="transform:translate(${x}px,${y}px)"><g class="figin"><g class="${blink ? 'meblink' : ''}">${fb}</g></g></g>`; }
+  const body = (typeof TEX !== 'undefined' && TEX.fig) ? `<defs><filter id="ft${id}" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceGraphic" result="lit"><feFuncR type="linear" slope="1.9" intercept=".08"/><feFuncG type="linear" slope="1.9" intercept=".08"/><feFuncB type="linear" slope="1.9" intercept=".08"/></feComponentTransfer><feFlood flood-color="${c}"/><feComposite in2="SourceAlpha" operator="in" result="col"/><feBlend in="col" in2="lit" mode="multiply"/></filter></defs><image href="${TEX.fig}" x="-21" y="-21" width="42" height="42" filter="url(#ft${id})"/>` : art ? `<image href="${artU(art)}" x="-22" y="-22" width="44" height="44"/>` : `<circle r="17" fill="${c}" stroke="#000" stroke-width="4"/><circle r="17" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/>`;
   return `<g class="fig"${id != null ? ` data-fig="${id}"` : ''} style="transform:translate(${x}px,${y}px)"><g class="figin"><g class="${blink ? 'meblink' : ''}">${body}${me ? `<circle r="24" fill="none" stroke="${c}" stroke-width="2" opacity=".8"/>` : ''}</g></g><circle class="figring" r="17" fill="none" stroke="${c}" stroke-width="3"/></g>`;
 }
 // o: {focus:[R,C], moves:[...], exits:[...], portal:{cells}, place, arrows, me, hit (phone: add tap targets)}
@@ -117,7 +131,7 @@ function mapSvg(G, o = {}) {
   const cr = TL.RC * k;
   for (const n in dn.loot) {
     const [x, y] = nodeXY(n), L = dn.loot[n], ic = L.chest ? null : L.coin ? 'coin' : L.scroll ? 'scr' : 'ess', two = L.coin === 2 || L.scroll === 2;
-    if (L.chest && ART.pieces && ART.pieces.chest) d += `<image href="${artU(ART.pieces.chest)}" x="${x - cr * .8}" y="${y - cr * .8}" width="${cr * 1.6}" height="${cr * 1.6}"/>`;
+    if (typeof TEX !== 'undefined' && TEX['locked-chest'] && (L.chest || two || ic === 'ess')) { const im = L.chest ? 'locked-chest' : ic === 'coin' ? 'two-coins' : ic === 'scr' ? 'scroll-unfurled' : 'death-skull', z = cr * 1.5, hc = L.chest ? '#ffd257' : ic === 'ess' ? '#b46cff' : ''; d += (hc ? `<circle cx="${x}" cy="${y}" r="${z * .5}" fill="${hc}" opacity="${L.chest ? .7 : .4}" style="filter:blur(${z * .14}px)"/>` : '') + `<image href="${TEX[im]}" x="${x - z / 2}" y="${y - z / 2}" width="${z}" height="${z}"/>`; } else if (L.chest && ART.pieces && ART.pieces.chest) d += `<image href="${artU(ART.pieces.chest)}" x="${x - cr * .8}" y="${y - cr * .8}" width="${cr * 1.6}" height="${cr * 1.6}"/>`;
     else if (L.chest) d += `<g transform="translate(${x - cr * .62},${y - cr * .42})"><rect width="${cr * 1.24}" height="${cr * .84}" rx="${cr * .14}" fill="#7a4b25" stroke="#f3cf72" stroke-width="2.5"/><rect y="${cr * .3}" width="${cr * 1.24}" height="${cr * .14}" fill="#f3cf72"/><rect x="${cr * .52}" y="${cr * .24}" width="${cr * .2}" height="${cr * .28}" rx="2" fill="#2a1608" stroke="#f3cf72" stroke-width="1.5"/></g>`;
     else { const z = two ? cr * .95 : cr * 1.25; d += two ? `<use href="#i-${ic}" x="${x - z + 2}" y="${y - z / 2}" width="${z}" height="${z}"/><use href="#i-${ic}" x="${x - 2}" y="${y - z / 2}" width="${z}" height="${z}"/>` : `<use href="#i-${ic}" x="${x - z / 2}" y="${y - z / 2}" width="${z}" height="${z}"/>`; }
   }
@@ -174,6 +188,7 @@ function tileCard(ti, rot, cells) {
 function loadSprite() {
   const put = t => {
     const host = document.getElementById('sprite'); host.innerHTML = t;
+    if (typeof TEX !== 'undefined') { const TI = { step: 'footprint', torch: 'torch', pick: 'war-pick', ess: 'death-skull' }; for (const k in TI) { const sy = host.querySelector('#i-' + k); if (sy && TEX[TI[k]]) { const vb = (sy.getAttribute('viewBox') || '0 0 32 32').split(/\s+/).map(Number); sy.innerHTML = `<image href="${TEX[TI[k]]}" x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}"/>`; } } }
     for (const k in (ART.icons || {})) { const sy = host.querySelector('#i-' + k); if (sy) { const vb = (sy.getAttribute('viewBox') || '0 0 24 24').split(/\s+/).map(Number); sy.innerHTML = `<image href="${artU(ART.icons[k])}" x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}"/>`; } }
   };
   if (window.SPRITE) put(window.SPRITE); else fetch('sprite.svg.html').then(r => r.text()).then(put);
@@ -320,16 +335,52 @@ function morph0(root, html, screenKey) {
 const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
 const pipF = n => `<div class="pips">${[...Array(9)].map((_, i) => `<i class="${PIPS[n].includes(i) ? 'on' : ''}"></i>`).join('')}</div>`;
 // every face carries a number (Farshad 2026-11-06: all faces alike, not one number and five pip faces); the side faces show the other faces of that die
-function sideN(lv, i) { const f = (DIEF && DIEF[Math.min(4, lv || 1)]) || [1, 2, 3, 4, 5, 6], v = f[(i + 1) % f.length]; return `<b class="snum ${v === 0 ? 'long' : ''}">${dieN(v)}</b>`; }
+// the magic die looks like the printed one (Farshad 2026-12-08): coloured by wand level, black diamonds instead of numbers
+const faN = t => { const m = String(t).trim().replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/^صفر$/, '0'); return /^\d$/.test(m) ? +m : null; };
+const diaH = v => `<span class="dia n${v}">${'<i></i>'.repeat(v)}</span>`;
+const faceH = (lv, t) => { const v = lv ? faN(t) : null; return v == null ? t : diaH(v); };
+function sideN(lv, i) { if (lv) { const f = DIEF[Math.min(4, lv)] || [1, 2, 3, 4, 5, 6]; return diaH(f[(i + 1) % f.length]); } const f = (DIEF && DIEF[Math.min(4, lv || 1)]) || [1, 2, 3, 4, 5, 6], v = f[(i + 1) % f.length]; return `<b class="snum ${v === 0 ? 'long' : ''}">${dieN(v)}</b>`; }
+// magic die = Magnific die images (Farshad 2026-12-09): face pictures per wand colour + a tumble video; the face shown is always the counted value
+const DCOL = { 1: 'g', 2: 'b', 3: 'v', 4: 'y' };
+const dLast = t => { const parts = String(t).replace(/<[^>]*>/g, '').split('+'); return faN(parts[parts.length - 1]); };
+const dFace = (lv, v) => artU('dice/' + DCOL[Math.min(4, lv)] + '_' + (v == null ? 0 : v) + '.webp');
+function dieImgH(txt, o) {
+  const lv = Math.min(4, o.lv), v = dLast(txt);
+  return `<div class="die3 dimg ${o.tap ? 'tap' : ''} ${o.cls || ''}" data-k="die3${o.k || ''}"${o.tap ? ' data-tap="1"' : ''} data-lv="${lv}"><div class="dbox"><img class="dface" src="${dFace(lv, v)}"><video class="droll" muted playsinline preload="auto" src="${artU('dice/roll_' + DCOL[lv] + '.webm')}"></video>${v == null ? '<b class="dq">؟</b>' : ''}<b class="dnum" hidden>${txt}</b></div></div>`;
+}
 function die3H(txt, o = {}) {
-  return `<div class="die3 ${o.tap ? 'tap' : ''} ${o.cls || ''}" data-k="die3${o.k || ''}"${o.tap ? ' data-tap="1"' : ''}><div class="cube"><div class="cf fr"><b class="dnum ${/\+|صفر/.test(txt) ? 'long' : ''}">${txt}</b></div>${['bk', 'rt', 'lf', 'tp', 'bt'].map((c, i) => `<div class="cf ${c}">${sideN(o.lv, i)}</div>`).join('')}</div></div>`;
+  if (o.lv) return dieImgH(txt, o);
+  const mg = o.lv ? ` dmag dl${Math.min(4, o.lv)}` : '', ft = faceH(o.lv, txt);
+  return `<div class="die3 ${o.tap ? 'tap' : ''} ${o.cls || ''}${mg}" data-k="die3${o.k || ''}"${o.tap ? ' data-tap="1"' : ''} data-lv="${o.lv || ''}"><div class="cube"><div class="cf fr"><b class="dnum ${ft === txt && /\+|صفر/.test(txt) ? 'long' : ''}">${ft}</b></div>${['bk', 'rt', 'lf', 'tp', 'bt'].map((c, i) => `<div class="cf ${c}">${sideN(o.lv, i)}</div>`).join('')}</div></div>`;
 }
 // the Persian zero (۰) is a small dot and on a die it reads like one pip, so a zero is written as a word
 const dieN = v => v === 0 ? 'صفر' : fa(v);
 let DIEBUSY = false;   // true while a die of this screen is still rolling: the result buttons wait for it
 const D3 = { w: 1150, rest: 'rotateX(-16deg) rotateY(20deg)', ax: '1,.85,.35' };
+function dimgSpin(el, lv) {
+  const st0 = el._d3; if (st0 && st0.on) return st0;
+  const st = el._d3 = { on: true, land: null }; el._keep = true; el.classList.add('anim');
+  if (!ANIM.on) return st;
+  const vd = el.querySelector('.droll'), q = el.querySelector('.dq'); if (q) q.remove();
+  vd.currentTime = 0; el.classList.add('rolling'); const pr = vd.play(); if (pr && pr.catch) pr.catch(() => {});
+  const tick = () => {
+    if (!st.on) return;
+    if (!el.isConnected) { st.on = false; el._keep = false; return; }
+    const t = vd.currentTime, D = vd.duration || 2.9;
+    if (t >= D - 0.32) {
+      if (st.land) { st.on = false; el.querySelector('.dface').src = dFace(lv, dLast(st.land.html)); el.classList.remove('rolling', 'anim'); el._keep = false;
+        if (el.animate) el.querySelector('.dface').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.07)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' });
+        setTimeout(() => { if (st.land.done) st.land.done(); }, 250); return; }
+      vd.currentTime = 0.05; const p2 = vd.play(); if (p2 && p2.catch) p2.catch(() => {});
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  return st;
+}
 function die3Spin(el, lv) {
   if (!el) return null;
+  if (el.classList.contains('dimg')) return dimgSpin(el, lv);
   const st0 = el._d3; if (st0 && st0.on) return st0;
   const cube = el.querySelector('.cube'), num = el.querySelector('.dnum');
   const faces = DIEF[Math.min(4, lv || 1)] || [1, 2, 3, 4, 5, 6];
@@ -345,7 +396,7 @@ function die3Spin(el, lv) {
     else { const L = st.land, u = Math.min(1, (now - L.t0) / L.T); a = L.a0 + L.D * (1 - Math.pow(1 - u, 3)); st.a = a; end = u >= 1; }
     // a new number only while the front face points away (each pass of 180° + n·360°)
     const k = Math.floor((a + 180) / 360);
-    if (k !== st.k) { st.k = k; if (st.land && a >= st.land.fin - 360) num.innerHTML = st.land.html; else { const v = faces[Math.floor(Math.random() * faces.length)]; num.textContent = dieN(v); num.classList.toggle('long', v === 0); } }
+    if (k !== st.k) { st.k = k; if (st.land && a >= st.land.fin - 360) num.innerHTML = st.land.html; else { const v = faces[Math.floor(Math.random() * faces.length)]; if (lv) { num.innerHTML = diaH(v); num.classList.remove('long'); } else { num.textContent = dieN(v); num.classList.toggle('long', v === 0); } } }
     cube.style.transform = `${D3.rest} rotate3d(${D3.ax},${end ? 0 : a % 360}deg)`;
     if (end) { st.on = false; num.innerHTML = st.land.html; cube.style.transform = ''; el.classList.remove('anim'); el._keep = false;
       if (el.animate) el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.07)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' });
@@ -359,8 +410,10 @@ function die3Spin(el, lv) {
 function die3Land(el, html, lv, done) {
   if (!el) { if (done) done(); return; }
   let st = el._d3; if (!st || !st.on) st = die3Spin(el, lv);
-  if (!ANIM.on) { st.on = false; el._keep = false; el.classList.remove('anim'); el.querySelector('.dnum').innerHTML = html; if (done) done(); return; }
-  el.querySelector('.dnum').classList.toggle('long', /\+|صفر/.test(html));
+  if (el.classList.contains('dimg')) { el.querySelector('.dnum').innerHTML = html; if (!ANIM.on) { st.on = false; el._keep = false; el.classList.remove('anim', 'rolling'); el.querySelector('.dface').src = dFace(lv, dLast(html)); const q = el.querySelector('.dq'); if (q) q.remove(); if (done) done(); return; } st.land = { html, done }; return; }
+  if (!ANIM.on) { st.on = false; el._keep = false; el.classList.remove('anim'); el.querySelector('.dnum').innerHTML = faceH(lv, html); if (done) done(); return; }
+  html = faceH(lv, html);
+  el.querySelector('.dnum').classList.toggle('long', !/class="dia/.test(html) && /\+|صفر/.test(html));
   const a0 = st.a, fin = Math.ceil((a0 + 540) / 360) * 360, D = fin - a0;
   st.land = { t0: performance.now(), a0, D, T: 3 * D / D3.w * 1000, fin, html, done };
 }
@@ -373,7 +426,7 @@ function dieFx(host, r, cls) {
   host.appendChild(el);
   const d = el.querySelector('.die3');
   const out = () => setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 450); }, 1400);
-  if (!ANIM.on) { d.querySelector('.dnum').textContent = fin; out(); return; }
+  if (!ANIM.on) { if (d.classList.contains('dimg')) die3Land(d, fin, r.lv, out); else { d.querySelector('.dnum').textContent = fin; out(); } return; }
   die3Spin(d, r.lv); setTimeout(() => die3Land(d, fin, r.lv, out), 350);
 }
 

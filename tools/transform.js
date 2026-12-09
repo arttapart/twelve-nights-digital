@@ -92,9 +92,9 @@ function customCss(G, artUrl) {
   // goblin character drawn over the goblin box background (Farshad 2026-11-06)
   if (X.goblinFg) o.push(`body.monitor .zG .gh{background:url("${u(X.goblinFg)}") center/contain no-repeat!important;box-shadow:none!important;border:0!important}`);
   const B = A.backs || {};
-  if (B.academy) o.push(`.zA .deck{background:url("${u(B.academy)}") center/cover no-repeat!important;color:transparent!important}`);
-  if (B.wizard) o.push(`.zH .deck{background:url("${u(B.wizard)}") center/cover no-repeat!important;color:transparent!important}`);
-  if (B.demon) o.push(`.dc.back{background:url("${u(B.demon)}") center/cover no-repeat!important;color:transparent!important}`);
+  if (B.academy) o.push(`body .zone.zA .rowc>.deck.deck,body .zA .deck{background:url("${u(B.academy)}") center/100% 100% no-repeat!important;color:transparent!important;border:0!important;border-radius:6px!important}`);
+  if (B.wizard) o.push(`body .zone.zH .rowc>.deck.deck,body .zH .deck{background:url("${u(B.wizard)}") center/100% 100% no-repeat!important;color:transparent!important;border:0!important;border-radius:6px!important}`);
+  if (B.demon) o.push(`body .dc.back.back{background:url("${u(B.demon)}") center/100% 100% no-repeat!important;color:transparent!important;border:0!important}`);
   if (G.css) o.push(G.css);
   return o.join('\n') + '\n';
 }

@@ -107,7 +107,7 @@
    "id": "f_m3s",
    "code": "ثا۲",
    "ty": "magic",
-   "name": "جادوی ۳ طوماری",
+   "name": "جادوی ۳",
    "txt": "۱ طومار بده: ۱+ ◆",
    "count": 0,
    "cost": {
@@ -141,7 +141,7 @@
    "id": "m4b",
    "code": "جا۴",
    "ty": "magic",
-   "name": "جادوی ۴ سوزان",
+   "name": "جادوی ۴",
    "txt": "۱ کارت از دستت را بسوزان: ۱+ ◆",
    "count": 3,
    "cost": {
@@ -175,7 +175,7 @@
    "id": "m6",
    "code": "جا۱۰",
    "ty": "magic",
-   "name": "جادوی ۶ (جایزه)",
+   "name": "جادوی ۶",
    "txt": "جایزه‌ی سیاه‌چال؛ جزو دک آکادمی نیست",
    "count": 1,
    "cost": {},
@@ -810,7 +810,7 @@
    "id": "s_m1s",
    "code": "شر۶",
    "ty": "magic",
-   "name": "جادوی ۱ طوماری",
+   "name": "جادوی ۱",
    "txt": "۱ طومار بده: ۱+ ◆",
    "count": 2,
    "cost": {},
@@ -6759,6 +6759,468 @@
    "wizards/B3.jpg": [
     672,
     1050
+   ],
+   "cards/p_coin2.webp": [
+    660,
+    1018
+   ],
+   "cards/p_scr2.webp": [
+    660,
+    1018
+   ],
+   "cards/p_cs.webp": [
+    660,
+    1018
+   ],
+   "cards/p_any3.webp": [
+    660,
+    1018
+   ],
+   "cards/f_m3.webp": [
+    660,
+    1018
+   ],
+   "cards/f_m3s.webp": [
+    660,
+    1018
+   ],
+   "cards/m4.webp": [
+    660,
+    1018
+   ],
+   "cards/m4b.webp": [
+    660,
+    1018
+   ],
+   "cards/m5.webp": [
+    660,
+    1018
+   ],
+   "cards/m6.webp": [
+    660,
+    1018
+   ],
+   "cards/k_rmdraw.webp": [
+    660,
+    1018
+   ],
+   "cards/k_draw2.webp": [
+    660,
+    1018
+   ],
+   "cards/k_burndraw2.webp": [
+    660,
+    1018
+   ],
+   "cards/k_convert.webp": [
+    660,
+    1018
+   ],
+   "cards/k_gob2.webp": [
+    660,
+    1018
+   ],
+   "cards/k_dieres.webp": [
+    660,
+    1018
+   ],
+   "cards/k_draw3.webp": [
+    660,
+    1018
+   ],
+   "cards/k_pick3.webp": [
+    660,
+    1018
+   ],
+   "cards/k_recover.webp": [
+    660,
+    1018
+   ],
+   "cards/k_dieup.webp": [
+    660,
+    1018
+   ],
+   "cards/k_diex2.webp": [
+    660,
+    1018
+   ],
+   "cards/k_die2.webp": [
+    660,
+    1018
+   ],
+   "cards/k_both.webp": [
+    660,
+    1018
+   ],
+   "cards/m4_shelter.webp": [
+    660,
+    1018
+   ],
+   "cards/m4_luck.webp": [
+    660,
+    1018
+   ],
+   "cards/k_alch.webp": [
+    660,
+    1018
+   ],
+   "cards/crystal.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_rm.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_res.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_hall.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_ret.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_buy.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_draw.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_far.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_gate.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_praise.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_shield.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_alch.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_seal.webp": [
+    660,
+    1018
+   ],
+   "cards/sp_fk.webp": [
+    660,
+    1018
+   ],
+   "cards/s_c1.webp": [
+    660,
+    1018
+   ],
+   "cards/s_s1.webp": [
+    660,
+    1018
+   ],
+   "cards/s_cs2.webp": [
+    660,
+    1018
+   ],
+   "cards/s_cs1.webp": [
+    660,
+    1018
+   ],
+   "cards/s_m1.webp": [
+    660,
+    1018
+   ],
+   "cards/s_m1s.webp": [
+    660,
+    1018
+   ],
+   "backs/academy.webp": [
+    521,
+    804
+   ],
+   "backs/wizard.webp": [
+    674,
+    1051
+   ],
+   "backs/demon.webp": [
+    521,
+    804
+   ],
+   "demons/1.webp": [
+    694,
+    1040
+   ],
+   "demons/2.webp": [
+    694,
+    1040
+   ],
+   "demons/3.webp": [
+    694,
+    1040
+   ],
+   "demons/4.webp": [
+    694,
+    1040
+   ],
+   "demons/5.webp": [
+    694,
+    1040
+   ],
+   "demons/6.webp": [
+    694,
+    1040
+   ],
+   "demons/7.webp": [
+    694,
+    1040
+   ],
+   "demons/8.webp": [
+    694,
+    1040
+   ],
+   "demons/9.webp": [
+    694,
+    1040
+   ],
+   "demons/10.webp": [
+    694,
+    1040
+   ],
+   "demons/11.webp": [
+    694,
+    1040
+   ],
+   "demons/12.webp": [
+    694,
+    1040
+   ],
+   "demons/13.webp": [
+    694,
+    1040
+   ],
+   "demons/14.webp": [
+    694,
+    1040
+   ],
+   "demons/15.webp": [
+    694,
+    1040
+   ],
+   "demons/16.webp": [
+    694,
+    1040
+   ],
+   "cards/W.webp": [
+    660,
+    1018
+   ]
+  },
+  "cards": {
+   "p_coin2": "cards/p_coin2.webp",
+   "p_scr2": "cards/p_scr2.webp",
+   "p_cs": "cards/p_cs.webp",
+   "p_any3": "cards/p_any3.webp",
+   "f_m3": "cards/f_m3.webp",
+   "f_m3s": "cards/f_m3s.webp",
+   "m4": "cards/m4.webp",
+   "m4b": "cards/m4b.webp",
+   "m5": "cards/m5.webp",
+   "m6": "cards/m6.webp",
+   "k_rmdraw": "cards/k_rmdraw.webp",
+   "k_draw2": "cards/k_draw2.webp",
+   "k_burndraw2": "cards/k_burndraw2.webp",
+   "k_convert": "cards/k_convert.webp",
+   "k_gob2": "cards/k_gob2.webp",
+   "k_dieres": "cards/k_dieres.webp",
+   "k_draw3": "cards/k_draw3.webp",
+   "k_pick3": "cards/k_pick3.webp",
+   "k_recover": "cards/k_recover.webp",
+   "k_dieup": "cards/k_dieup.webp",
+   "k_diex2": "cards/k_diex2.webp",
+   "k_die2": "cards/k_die2.webp",
+   "k_both": "cards/k_both.webp",
+   "m4_shelter": "cards/m4_shelter.webp",
+   "m4_luck": "cards/m4_luck.webp",
+   "k_alch": "cards/k_alch.webp",
+   "crystal": "cards/crystal.webp",
+   "sp_rm": "cards/sp_rm.webp",
+   "sp_res": "cards/sp_res.webp",
+   "sp_hall": "cards/sp_hall.webp",
+   "sp_ret": "cards/sp_ret.webp",
+   "sp_buy": "cards/sp_buy.webp",
+   "sp_draw": "cards/sp_draw.webp",
+   "sp_far": "cards/sp_far.webp",
+   "sp_gate": "cards/sp_gate.webp",
+   "sp_praise": "cards/sp_praise.webp",
+   "sp_shield": "cards/sp_shield.webp",
+   "sp_alch": "cards/sp_alch.webp",
+   "sp_seal": "cards/sp_seal.webp",
+   "sp_fk": "cards/sp_fk.webp",
+   "s_c1": "cards/s_c1.webp",
+   "s_s1": "cards/s_s1.webp",
+   "s_cs2": "cards/s_cs2.webp",
+   "s_cs1": "cards/s_cs1.webp",
+   "s_m1": "cards/s_m1.webp",
+   "s_m1s": "cards/s_m1s.webp",
+   "W": "cards/W.webp"
+  },
+  "backs": {
+   "academy": "backs/academy.webp",
+   "wizard": "backs/wizard.webp",
+   "demon": "backs/demon.webp"
+  },
+  "demons": {
+   "0": "demons/1.webp",
+   "1": "demons/2.webp",
+   "2": "demons/3.webp",
+   "3": "demons/4.webp",
+   "4": "demons/5.webp",
+   "5": "demons/6.webp",
+   "6": "demons/7.webp",
+   "7": "demons/8.webp",
+   "8": "demons/9.webp",
+   "9": "demons/10.webp",
+   "10": "demons/11.webp",
+   "11": "demons/12.webp",
+   "12": "demons/13.webp",
+   "13": "demons/14.webp",
+   "14": "demons/15.webp",
+   "15": "demons/16.webp"
+  },
+  "icons": {
+   "hand": "icons/hand.png",
+   "mywiz": "icons/mywiz.png",
+   "acad": "icons/acad.png",
+   "hall": "icons/hall.png",
+   "board": "icons/board.png",
+   "die": "icons/die.png",
+   "dun": "icons/dun.png",
+   "lock": "icons/lock.png",
+   "coin": "icons/coin.png",
+   "scr": "icons/scr.png",
+   "ess": "icons/ess.png",
+   "fame": "icons/fame.png",
+   "torch": "icons/torch.png",
+   "pick": "icons/pick.png",
+   "step": "icons/step.png",
+   "tele": "icons/tele.png",
+   "pow": "icons/pow.png",
+   "gob": "icons/gobhead.png",
+   "deck": "icons/deck.png",
+   "disc": "icons/disc.png",
+   "rm": "icons/rm.png",
+   "wound": "icons/wound.png",
+   "chest": "icons/chest.png",
+   "hunt": "icons/hunt.png"
+  },
+  "files": {
+   "chal": [
+    "chal/e_coin.webp",
+    "chal/e_ess.webp",
+    "chal/e_removed.webp",
+    "chal/e_scroll.webp",
+    "chal/e_ups.webp",
+    "chal/f_hunt.webp",
+    "chal/l_chest.webp",
+    "chal/l_magic4.webp",
+    "chal/l_wiz.webp",
+    "chal/l_wiz3.webp"
+   ],
+   "dice": [
+    "dice/b_0.webp",
+    "dice/b_1.webp",
+    "dice/b_2.webp",
+    "dice/b_3.webp",
+    "dice/g_0.webp",
+    "dice/g_1.webp",
+    "dice/g_2.webp",
+    "dice/roll_b.webm",
+    "dice/roll_g.webm",
+    "dice/roll_v.webm",
+    "dice/roll_y.webm",
+    "dice/v_0.webp",
+    "dice/v_1.webp",
+    "dice/v_2.webp",
+    "dice/v_3.webp",
+    "dice/v_4.webp",
+    "dice/y_0.webp",
+    "dice/y_2.webp",
+    "dice/y_3.webp",
+    "dice/y_4.webp"
+   ],
+   "items": [
+    "items/book.webp",
+    "items/crystal.webp",
+    "items/dagger.webp",
+    "items/fate.webp",
+    "items/gem.webp",
+    "items/jam.webp",
+    "items/mirror.webp",
+    "items/phoenix.webp",
+    "items/ring.webp",
+    "items/seal.webp",
+    "items/seer.webp",
+    "items/teacher.webp"
+   ],
+   "ui": [
+    "ui/gob_anim1.webm",
+    "ui/gob_anim2.webm",
+    "ui/gob_anim3.webm",
+    "ui/p_gate.webp",
+    "ui/p_gob.webp",
+    "ui/p_lpfull.webp",
+    "ui/p_pl.webp",
+    "ui/p_portal.webp",
+    "ui/p_rock.webp",
+    "ui/p_wood.webp",
+    "ui/t_acad.webp",
+    "ui/t_cur.webp",
+    "ui/t_dfloor.webp",
+    "ui/t_gob.webp",
+    "ui/t_gob_still.webp",
+    "ui/t_hall.webp",
+    "ui/t_hg.webp",
+    "ui/t_iron.webp",
+    "ui/t_lp.webp",
+    "ui/t_pl.webp",
+    "ui/t_plat.webp",
+    "ui/t_pp.webp",
+    "ui/t_proc.webp",
+    "ui/t_slab.webp",
+    "ui/t_sock.webp",
+    "ui/t_sock2.webp",
+    "ui/t_table.webp",
+    "ui/t_top.webp",
+    "ui/t_tri.webp",
+    "ui/tex_fig.webp",
+    "ui/tex_flat.webp",
+    "ui/tex_ga.webp",
+    "ui/tex_po.webp",
+    "ui/tex_rock.webp"
+   ],
+   "wands": [
+    "wands/w1.webp",
+    "wands/w2.webp",
+    "wands/w3.webp",
+    "wands/w4.webp"
+   ],
+   "icons": [
+    "icons/line_chest.png",
+    "icons/line_deck.png",
+    "icons/line_disc.png",
+    "icons/line_hunt.png",
+    "icons/line_rm.png",
+    "icons/line_wound.png"
    ]
   }
  },
@@ -6766,7 +7228,7 @@
  "colors": {},
  "css": "",
  "meta": {
-  "version": "1.2.5",
+  "version": "1.3.0",
   "note": "ویرایش‌شده با ویرایشگر ۱۲ شب"
  },
  "tileNotes": []

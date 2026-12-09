@@ -13,7 +13,7 @@ const OUT = process.env.OUT || '/tmp/e2e', N = +(process.env.N || 3), SEED = +(p
   const phones = [];
   for (let i = 0; i < N; i++) { const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })).newPage(); p.on('pageerror', e => errs.push('p' + i + ': ' + e.message)); await p.goto(base + '/p'); phones.push(p); }
   await mon.waitForTimeout(600);
-  for (let i = 0; i < N; i++) { await phones[i].fill('#nm', 'بازیکن' + (i + 1)); await phones[i].click(`[data-house]:nth-child(${i + 1})`); await phones[i].click('[data-do=join]'); await phones[i].waitForTimeout(150); }
+  for (let i = 0; i < N; i++) { await phones[i].fill('#nm', 'بازیکن' + (i + 1)); await phones[i].click(`.hc:nth-child(${i + 1}) [data-house]`); await phones[i].click('[data-do=join]'); await phones[i].waitForTimeout(150); }
   await phones[0].click('[data-do=start]'); await mon.waitForTimeout(400);
   const T = srv.__t; let G = T.G; G.seed = SEED;
   let s = SEED; const r = () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };

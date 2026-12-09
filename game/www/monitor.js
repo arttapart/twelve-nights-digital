@@ -84,7 +84,7 @@ function chalLine(G) {
   const nk = Object.keys(G.chal).map(Number).filter(n => n >= G.night).sort((a, b) => a - b)[0];
   if (!nk) return '';
   const [name, pts] = CHN[G.chal[nk]];
-  return `${nk === G.night ? 'چالش امشب' : 'چالش شب ' + fa(nk)}: <b>${name}</b> – ${fa(pts)} ${sv('fame')}`;
+  return `${chalImg(G.chal[nk], 40)} ${nk === G.night ? 'چالش امشب' : 'چالش شب ' + fa(nk)}: <b>${name}</b> – ${fa(pts)} ${sv('fame')}`;
 }
 function topH(G, extra) {
   const T = G.turn;
@@ -182,7 +182,8 @@ function dcardH(ci, lv, paid, on) {
   const dm = DATA.demons[ci];
   const rew = r => Object.entries(r).map(([k, v]) => ({ f: `${sv('fame')}${fa(v)}`, e: `${sv('ess')}${fa(v)}`, c: `${sv('coin')}/${sv('scr')}${v > 1 ? '×' + fa(v) : ''}`, t: `${sv('torch')}${v > 1 ? '×' + fa(v) : ''}`, b: `${sv('pick')}${v > 1 ? '×' + fa(v) : ''}`, tb: `${sv('torch')}/${sv('pick')}`, st: `${sv('step')}${v > 1 ? '×' + fa(v) : ''}`, tp: 'تله‌پورت', dr: `کشیدن ${fa(v)}`, rm: 'حذف کارت' }[k] || k)).join(' ');
   const art = ART.demons && ART.demons[ci];
-  if (art) return `<div class="dc artfull lv${lv || 0}" style="background-image:url('${artU(art)}')">${lv ? `<span class="dlvl">${['', 'زرد', 'نارنجی', 'قرمز'][lv]}</span>` : ''}</div>`;
+  // art card: the rows of the other colours are dimmed, as in the plain card (row boxes measured on the 521x781 art)
+  if (art) return `<div class="dc artfull lv${lv || 0}" style="background-image:url('${artU(art)}')">${lv ? [1, 2, 3].filter(l => l !== lv).map(l => `<i class="dsr" style="top:${((156 + 192 * (l - 1)) / 7.81).toFixed(2)}%"></i>`).join('') + `<span class="dlvl">${['', 'زرد', 'نارنجی', 'قرمز'][lv]}</span>` : ''}</div>`;
   return `<div class="dc">${[['y', 1], ['o', 2], ['r', 3]].map(([c, l]) => `<div class="sec ${c} ${l === lv ? 'on' : ''}"><span class="dv">${fa(dm[c][0])}</span>${rew(dm[c][1])}</div>`).join('')}</div>`;
 }
 // a quiet guide in the corner of the fight screen: the defence values of this demon colour in the deck, and how many cards have each (Farshad 2026-11-06)
@@ -216,13 +217,13 @@ ${chalStrip(G)}
 // the challenge tokens chosen for this game, each tagged with the night it sits on (Farshad 2026-11-05)
 function chalStrip(G) {
   const ns = Object.keys(G.chal).map(Number).sort((a, b) => a - b);
-  return `<div style="display:flex;gap:16px;justify-content:center;padding:18px 10px 0;flex-wrap:wrap">${ns.map(n => { const [name, pts] = CHN[G.chal[n]] || ['؟', 0]; return `<div class="zone" style="align-items:center;gap:8px;padding:12px 18px;min-width:230px;max-width:300px;text-align:center"><span class="tag" style="font-size:18px">چالش شب ${fa(n)}</span><b style="font-size:21px;line-height:1.5">${esc(name)}</b><span style="font-size:19px">${fa(pts)} ${sv('fame')}</span></div>`; }).join('')}</div>`;
+  return `<div style="display:flex;gap:16px;justify-content:center;padding:18px 10px 0;flex-wrap:wrap">${ns.map(n => { const [name, pts] = CHN[G.chal[n]] || ['؟', 0]; return `<div class="zone" style="align-items:center;gap:8px;padding:12px 18px;min-width:230px;max-width:300px;text-align:center">${chalImg(G.chal[n], 96)}<span class="tag" style="font-size:18px">چالش شب ${fa(n)}</span><b style="font-size:21px;line-height:1.5">${esc(name)}</b><span style="font-size:19px">${fa(pts)} ${sv('fame')}</span></div>`; }).join('')}</div>`;
 }
 
 // ---------- night ----------
 function chalH(C) {
   const [name, pts] = CHN[C.k], mx = Math.max(1, ...C.vals.map(v => v.v));
-  return `<h2>توکن چالش شب ${fa(C.night)}</h2><div style="font-size:34px;font-weight:800">${name} – ${fa(pts)} ${sv('fame')}</div><div class="bars">${C.vals.slice().sort((a, b) => (RU.challenges[C.k] && RU.challenges[C.k].dir === 'min' ? a.v - b.v : b.v - a.v)).map(v => `<div class="bar"><span class="nm">${NM(v.id)}</span><span class="tr"><b style="width:${v.v / mx * 100}%;background:${H(v.id)}"></b></span><span class="v">${fa(v.v)}</span></div>`).join('')}</div><div class="banner" style="background:rgba(243,207,114,.14);border-color:#f3cf72;color:#ffe7a6">${C.winners.length ? C.winners.map(NM).join(' و ') + ' ← ' + fa(C.pts) + ' ' + sv('fame') + (C.winners.length > 1 ? ' (تقسیم و گرد به پایین)' : '') : 'کسی امتیاز نگرفت'}</div>`;
+  return `<h2>توکن چالش شب ${fa(C.night)}</h2>${chalImg(C.k, 120)}<div style="font-size:34px;font-weight:800">${name} – ${fa(pts)} ${sv('fame')}</div><div class="bars">${C.vals.slice().sort((a, b) => (RU.challenges[C.k] && RU.challenges[C.k].dir === 'min' ? a.v - b.v : b.v - a.v)).map(v => `<div class="bar"><span class="nm">${NM(v.id)}</span><span class="tr"><b style="width:${v.v / mx * 100}%;background:${H(v.id)}"></b></span><span class="v">${fa(v.v)}</span></div>`).join('')}</div><div class="banner" style="background:rgba(243,207,114,.14);border-color:#f3cf72;color:#ffe7a6">${C.winners.length ? C.winners.map(NM).join(' و ') + ' ← ' + fa(C.pts) + ' ' + sv('fame') + (C.winners.length > 1 ? ' (تقسیم و گرد به پایین)' : '') : 'کسی امتیاز نگرفت'}</div>`;
 }
 function nightScr() {
   const G = S.G, Q = G.nightQ;
@@ -398,3 +399,20 @@ function overlays() {
   if (G.lastBreach && G.lastBreach.n > seen.breach) { seen.breach = G.lastBreach.n; timers.breachAt = Date.now(); }
   return o.includes('class="ovl"') ? o : o + tst;
 }
+
+// ---------- goblin animations (Farshad 2026-12-08): every 20-40 s one of the 3 clips plays over the still goblin, never the same twice in a row ----------
+(function gobAnim() {
+  const clips = [1, 2, 3].map(n => artU('ui/gob_anim' + n + '.webm'));
+  const v = document.createElement('video'); v.id = 'gobv'; v.muted = true; v.playsInline = true; v.preload = 'auto'; document.body.appendChild(v);
+  let last = -1;
+  const sched = () => setTimeout(play, 20000 + Math.random() * 20000);
+  function play() {
+    const g = document.querySelector('.zG .gh'); if (!g || !ANIM.on) return sched();
+    const r = g.getBoundingClientRect(); if (!r.width) return sched();
+    Object.assign(v.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', display: 'block' });
+    let k; do { k = Math.floor(Math.random() * clips.length); } while (k === last); last = k;
+    v.src = clips[k]; v.play().then(() => document.body.classList.add('gplay')).catch(() => { v.style.display = 'none'; sched(); });
+  }
+  v.onended = () => { document.body.classList.remove('gplay'); v.style.display = 'none'; sched(); };
+  sched();
+})();
