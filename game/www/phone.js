@@ -21,16 +21,31 @@ const api = connect('phone', (m, u) => {
 const act = a => api.send({ t: 'act', a });
 let dunAway = false;
 let handGrid = true;
-// hand overview: 3 cards per row, sized so that 3 rows of 3 fit in the free space
+// hand overview: the cards fill the free space as large as possible (Farshad 2026-12-08):
+// 2 or 3 per row, whichever lets the cards be bigger for the number of cards in hand
 function fitHandGrid() {
-  const g = root.querySelector('.hgrid'); if (!g) return;
-  const cs = [...g.querySelectorAll('.hgc>.ac')]; if (!cs.length) return;
+  const g = root.querySelector('.hgrid'); if (g) {
+  const cs = [...g.querySelectorAll('.hgc>.ac')]; if (cs.length) {
   for (const c of cs) c.style.zoom = .05;   // shrink first so the grid's height is the free space, not its content
-  const gap = 8, W = g.clientWidth, H = g.clientHeight;
-  let z = (W - 2 * gap) / 3 / 138; if (H > 60) z = Math.min(z, (H - 2 * gap - 22) / 3 / 206);
-  z = Math.max(.3, z);
+  const gap = 8, W = g.clientWidth, H = g.clientHeight, n = cs.length;
+  let best = 0, bc = 3;
+  for (const cols of [2, 3]) { const k = Math.min(cols, n), rows = Math.ceil(n / k);
+    let z = (W - (k - 1) * gap) / k / 138; if (H > 60) z = Math.min(z, (H - (rows - 1) * gap) / rows / 206);
+    if (z > best + .001) { best = z; bc = k; } }
+  g.style.gridTemplateColumns = `repeat(${bc},auto)`;
+  const z = Math.max(.3, best);
   for (const c of cs) c.style.zoom = z.toFixed(3);
-  try { fitCards(g); } catch (e) {}
+  try { fitCards(g); } catch (e) {} } }
+  fitZoom();
+}
+// a single card shown big (carousels): as large as its free space allows, fully readable
+function fitZoom() {
+  for (const zm of root.querySelectorAll('.zoom')) {
+    const c = zm.querySelector(':scope>.ac,:scope>.wz'); if (!c) continue;
+    const W = zm.clientWidth - 44, H = zm.clientHeight - 6; if (W < 40 || H < 40) continue;
+    c.style.zoom = 1; c.style.transform = 'none'; const w = c.offsetWidth, h = c.offsetHeight; if (!w || !h) continue;
+    c.style.zoom = Math.min(W / w, H / h).toFixed(3);
+  }
 }   // hand tab opens on an overview of all hand cards; tapping one zooms it (Farshad 2026-11-05)   // in dungeon mode the player opened a tab from the bottom menu
 const me = () => S.G.players[S.G.me];
 const myTurn = () => { const G = S.G; return G && G.phase === 'turn' && G.turn && G.turn.pid === G.me; };
@@ -189,11 +204,12 @@ function scrollLaterH() {
 }
 function tabP() {
   const G = S.G, p = me(), mt = myTurn(), T = G.turn;
-  const top = mt ? poolH() : `<div class="pmsg tn">نوبت <b style="color:${T ? G.players[T.pid].color : '#fff'}">${T ? esc(G.players[T.pid].name) : ''}</b> است</div>`;
+  // the stored-resources row never moves: the «نوبت X است» message sits below it (Farshad 2026-12-08)
+  const top = mt ? poolH() : presH(p) + `<div class="pmsg tn">نوبت <b style="color:${T ? G.players[T.pid].color : '#fff'}">${T ? esc(G.players[T.pid].name) : ''}</b> است</div>`;
   let o = '';
   if (tab === 'hand') {
     const h = p.hand; const i = clamp('hand', h.length);
-    o += mt ? poolH(false) : top + presH(p);
+    o += mt ? poolH(false) : top;
     if (mt && T.forced != null) o += `<div class="btn red" data-do="d_fight">اهریمن در خانهٔ توست – شروع نبرد</div>`;
     o += scrollLaterH();
     if (h.length && handGrid) {
@@ -222,7 +238,7 @@ function tabP() {
   } else if (tab === 'mywiz') {
     const w = p.wiz, i = clamp('mywiz', w.length), cnt = {};
     for (const id of w) { const g = wiz(id).g; cnt[g] = (cnt[g] || 0) + 1; }
-    o += `<div class="pmsg gold" style="font-size:14px">جادوگران من – ${fa(w.length)} کارت – ${Object.entries(cnt).map(([g, n]) => GN[g] + ' ' + fa(n)).join(' – ')}</div><div class="zoom" data-car="mywiz">${wcard(w[i], 0, { k: '-' + i })}${arrsF()}</div>${dotsH(w.length, i)}<div class="lbl" style="text-align:center">فقط برای دیدن و برنامه‌ریزی؛ نبرد در پایان شب‌های نبرد</div>`;
+    o += presH(p) + `<div class="pmsg gold" style="font-size:14px">جادوگران من – ${fa(w.length)} کارت – ${Object.entries(cnt).map(([g, n]) => GN[g] + ' ' + fa(n)).join(' – ')}</div><div class="zoom" data-car="mywiz">${wcard(w[i], 0, { k: '-' + i })}${arrsF()}</div>${dotsH(w.length, i)}<div class="lbl" style="text-align:center">فقط برای دیدن و برنامه‌ریزی؛ نبرد در پایان شب‌های نبرد</div>`;
   } else if (tab === 'acad') {
     const L = acadItems(), i = clamp('acad', L.length), it = L[i];
     o += mt ? poolH(false) : top;
@@ -231,8 +247,9 @@ function tabP() {
       o += `<div class="lbl" style="text-align:center">${it.src === 'fixed' ? 'ردیف ثابت – ' + fa(G.acad.fixed[it.id]) + ' کارت مانده' : it.src === 'discard' ? 'سوخته‌های آکادمی' : 'آکادمی – کارت ' + fa(it.i + 1) + ' از ' + fa(G.acad.row.length)}${seal ? ' – مهر ' + esc(G.players[seal.pid].name) : ''}</div><div class="zoom" data-car="acad">${acard(it.id, { k: '-' + i })}${arrsF()}</div>${dotsH(L.length, i)}`;
       if (mt && c.ty !== 'crystal') {
         const bc = hpCost(c, p, T);
-        o += `<div class="btn ${canPayC(bc) ? '' : 'off'}" data-do="buy">خرید ${costInline(bc)}${bc !== c.cost ? ' (تخفیف خاندان)' : ''}</div>`;
-        if (it.src === 'row' && !T.swap) o += `<div class="btn ghost" data-do="swap">تعویض این کارت – ۱ ${sv('coin')}</div>`;
+        // buy (2/3, stands out) and swap (1/3) share one row so the card gets more room (Farshad 2026-12-08)
+        const sw = it.src === 'row' && !T.swap;
+        o += `<div class="brow"><div class="btn buyb ${canPayC(bc) ? '' : 'off'}" data-do="buy">خرید ${costInline(bc)}${bc !== c.cost ? ' (تخفیف خاندان)' : ''}</div>${sw ? `<div class="btn ghost swpb" data-do="swap">تعویض کارت: ${sv('coin')}</div>` : ''}</div>`;
       }
     }
   } else if (tab === 'hall') {
