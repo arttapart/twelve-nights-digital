@@ -399,3 +399,20 @@ function overlays() {
   if (G.lastBreach && G.lastBreach.n > seen.breach) { seen.breach = G.lastBreach.n; timers.breachAt = Date.now(); }
   return o.includes('class="ovl"') ? o : o + tst;
 }
+
+// ---------- goblin animations (Farshad 2026-12-08): every 20-40 s one of the 3 clips plays over the still goblin, never the same twice in a row ----------
+(function gobAnim() {
+  const clips = [1, 2, 3].map(n => artU('ui/gob_anim' + n + '.webm'));
+  const v = document.createElement('video'); v.id = 'gobv'; v.muted = true; v.playsInline = true; v.preload = 'auto'; document.body.appendChild(v);
+  let last = -1;
+  const sched = () => setTimeout(play, 20000 + Math.random() * 20000);
+  function play() {
+    const g = document.querySelector('.zG .gh'); if (!g || !ANIM.on) return sched();
+    const r = g.getBoundingClientRect(); if (!r.width) return sched();
+    Object.assign(v.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', display: 'block' });
+    let k; do { k = Math.floor(Math.random() * clips.length); } while (k === last); last = k;
+    v.src = clips[k]; v.play().then(() => document.body.classList.add('gplay')).catch(() => { v.style.display = 'none'; sched(); });
+  }
+  v.onended = () => { document.body.classList.remove('gplay'); v.style.display = 'none'; sched(); };
+  sched();
+})();

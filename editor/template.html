@@ -473,7 +473,7 @@ function inlineCss(name) { let c = srcT(name); if (name === 'www/fonts.css') c =
 function pageHtml(kind, extraHead) {
   const D = gameData(), A = artMap();
   let h = srcT('www/' + kind + '.html');
-  h = h.replace(/<link rel="stylesheet" href="([^"]+)">/g, (m, f) => f === 'custom.css' ? `<style>${TX.customCss(W, p => A[p] || '')}</style>` : `<style>${inlineCss('www/' + f)}</style>`);
+  h = h.replace(/<link rel="stylesheet" href="([^"]+)">/g, (m, f) => f === 'custom.css' ? `<style>${TX.customCss(W, p => A[p] || '')}</style>` : `<style>${inlineCss('www/' + f).replace(/url\(["']?art\/([^"')]+)["']?\)/g, (m, q) => A[q] ? `url("${A[q]}")` : m)}</style>`);
   h = h.replace('<script src="/shared/data.js"><\/script>', `<script>window.DATA=${JSON.stringify(D).replace(/</g, '\\u003c')};window.ARTMAP=${JSON.stringify(A)};window.SPRITE=${JSON.stringify(SRC['www/sprite.svg.html'])};<\/script>`);
   h = h.replace(/<script src="([^"/][^"]*)"><\/script>/g, (m, f) => `<script>${srcT('www/' + f).replace(/<\/script/g, '<\\/script')}<\/script>`);
   return h;

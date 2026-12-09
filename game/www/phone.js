@@ -20,6 +20,7 @@ const api = connect('phone', (m, u) => {
 });
 const act = a => api.send({ t: 'act', a });
 let dunAway = false;
+let itemWin = false, itemPick = null;   // «...» window of the items outside the slots: pick an item, then the slot it replaces (Farshad 2026-12-09)
 let handGrid = true;
 // hand overview: the cards fill the free space as large as possible (Farshad 2026-12-08):
 // 2 or 3 per row, whichever lets the cards be bigger for the number of cards in hand
@@ -282,8 +283,8 @@ function boardP() {
     const act2 = p.items.slice(0, p.ups.slot2 ? 2 : 1);
     o += `<div class="pboard"><div class="pbox"><h5>مشعل و کلنگ – ۳ جا</h5><div class="tslots">${Array.from({ length: 3 }, (_, k) => k < p.torch ? `<i>${sv('torch')}</i>` : k < p.torch + p.pick ? `<i>${sv('pick')}</i>` : '<i class="e"></i>').join('')}</div></div>
 <div class="pbox pwand" style="--wc:${WCOL[p.wand]}"><h5 style="color:var(--wc)">چوب‌دستی</h5><img class="wandc" src="${artU('wands/w' + Math.min(4, p.wand) + '.webp')}"><div class="wrow"><span style="color:var(--wc);font-weight:700">سطح ${fa(p.wand)}</span><div class="dfaces wc dmagf">${DIEF[p.wand].map(v => `<b class="dl${p.wand}">${diaH(v)}</b>`).join('')}</div></div></div>
-<div class="pbox pitems"><h5>وسایل جادویی</h5>${p.items.length > act2.length ? `<div class="oplus" data-do="itemsw"><svg viewBox="0 0 40 40"><polygon points="12,2 28,2 38,12 38,28 28,38 12,38 2,28 2,12" fill="none" stroke="#ded4bb" stroke-width="2"/><circle cx="12.5" cy="20" r="2.3" fill="#ded4bb"/><circle cx="20" cy="20" r="2.3" fill="#ded4bb"/><circle cx="27.5" cy="20" r="2.3" fill="#ded4bb"/></svg></div>` : ''}<div class="octs">${[0, 1].map(k => k === 1 && !p.ups.slot2 ? `<div class="oct lk">${sv('lock')}</div>` : `<div class="oct ${p.items[k] ? 'has' : ''}">${p.items[k] ? `<img class="itok" src="${artU('items/' + p.items[k] + '.webp')}">` : ''}</div>`).join('')}</div>${p.items.length ? `<div class="lbl" style="margin-top:6px">${p.items.map(k => `<div>${act2.includes(k) ? '✓' : '·'} <b>${ITEMN[k]}</b>: ${ITEMT[k]}</div>`).join('')}</div>` : ''}</div>
-<div class="pbox pstat">${[[['deck', p.deckN], ['disc', p.discardN], ['rm', p.removedN]], [['wound', p.wounds], ['hunt', p.hunt], ['chest', p.chests]]].map(g => `<div class="pslice">${g.map(([k, v]) => `<span>${sv(k)}${fa(v)}</span>`).join('')}</div>`).join('')}</div>${hpBox(p.hp)}</div>`;
+<div class="pbox pitems"><h5>وسایل جادویی</h5>${p.items.length > act2.length ? `<div class="oplus" data-do="itemsw"><svg viewBox="0 0 40 40"><polygon points="12,2 28,2 38,12 38,28 28,38 12,38 2,28 2,12" fill="none" stroke="#ded4bb" stroke-width="2"/><circle cx="12.5" cy="20" r="2.3" fill="#ded4bb"/><circle cx="20" cy="20" r="2.3" fill="#ded4bb"/><circle cx="27.5" cy="20" r="2.3" fill="#ded4bb"/></svg></div>` : ''}<div class="octs">${[0, 1].map(k => k === 1 && !p.ups.slot2 ? `<div class="oct lk">${sv('lock')}</div>` : `<div class="oct ${p.items[k] ? 'has' : ''} ${itemPick ? 'pick' : ''}"${itemPick ? ` data-do="islot" data-i="${k}"` : ''}>${p.items[k] ? `<img class="itok" src="${artU('items/' + p.items[k] + '.webp')}">` : ''}</div>`).join('')}</div>${itemWin ? `<div class="iwin" data-do="iwclose"><div class="iwb"><h5>وسایل دیگر</h5><div class="iwl">${p.items.filter(k => !act2.includes(k)).map(k => `<div class="iwi" data-do="ipick" data-k="${k}"><img class="itok" src="${artU('items/' + k + '.webp')}"><b>${ITEMN[k]}</b></div>`).join('')}</div></div></div>` : ''}${itemPick ? `<div class="lbl ipk">جایگاه <b>${ITEMN[itemPick]}</b> را انتخاب کن</div>` : ''}${p.items.length ? `<div class="lbl" style="margin-top:6px">${p.items.map(k => `<div>${act2.includes(k) ? '✓' : '·'} <b>${ITEMN[k]}</b>: ${ITEMT[k]}</div>`).join('')}</div>` : ''}</div>
+<div class="pbox pstat">${[[['deck', p.deckN], ['disc', p.discardN], ['rm', p.removedN]], [['wound', p.wounds], ['hunt', p.hunt], ['chest', p.chests]]].map(g => `<div class="pslice">${g.map(([k, v]) => `<span><img class="lic" src="${artU('icons/line_' + k + '.png')}">${fa(v)}</span>`).join('')}</div>`).join('')}</div>${hpBox(p.hp)}</div>`;
   } else if (sub === 1) {
     const T = G.turn, have = r => (mt ? T.pool[r] || 0 : 0) + p.store[r];
     o += `<div class="pmsg gold" style="display:flex;gap:10px;justify-content:center;align-items:center">موجود: ${sv('coin')}${fa(have('coin'))} ${sv('scr')}${fa(have('scroll'))} ${sv('ess')}${fa(have('ess'))}</div><div class="upl">${Object.entries(UPN).map(([k, [n, b, a, c]]) => {
@@ -566,6 +567,10 @@ function doIt(k, e) {
     case 'swap': { const it = acadItems()[ix.acad]; if (it) act({ t: 'swap', i: it.i }); return; }
     case 'hire': act({ t: 'hire', src: e.dataset.src, i: +e.dataset.i }); return;
     case 'phoenix': act({ t: 'phoenix', u: +e.dataset.u }); return;
+    case 'itemsw': itemWin = true; itemPick = null; render(); return;
+    case 'iwclose': itemWin = false; render(); return;
+    case 'ipick': itemPick = e.dataset.k; itemWin = false; render(); return;
+    case 'islot': { const it = me().items.slice(), a = it.indexOf(itemPick), b = +e.dataset.i; itemPick = null; if (a >= 0 && it[b]) { [it[a], it[b]] = [it[b], it[a]]; act({ t: 'items', order: it }); } else render(); return; }
     case 'items': { const it = me().items.slice(); it.push(it.shift()); act({ t: 'items', order: it }); return; }
     case 'many': { if (e && e.classList && e.classList.contains('off')) return; const q = G.prompts.find(x => x.to === G.me && x.opts); const v = sel.slice(); sel = []; act({ t: 'answer', id: q.id, v }); return; }
     case 'd_rot': act({ t: 'd_rot', dir: 1 }); return;

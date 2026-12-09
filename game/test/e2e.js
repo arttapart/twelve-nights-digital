@@ -14,7 +14,7 @@ const OUT = process.env.OUT || '/tmp/e2e';
   const N = +(process.env.N || 2), phones = [];
   for (let i = 0; i < N; i++) { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true }); const p = await ctx.newPage(); p.on('pageerror', e => errs.push('p' + i + ': ' + e.message)); await p.goto(base + '/p'); phones.push(p); }
   await mon.waitForTimeout(800);
-  for (let i = 0; i < N; i++) { const p = phones[i]; await p.fill('#nm', ['سارا', 'علی', 'مریم', 'رضا', 'نگار'][i]); await p.click(`[data-house]:nth-child(${i + 1})`); await p.click('[data-do=join]'); await p.waitForTimeout(300); }
+  for (let i = 0; i < N; i++) { const p = phones[i]; await p.fill('#nm', ['سارا', 'علی', 'مریم', 'رضا', 'نگار'][i]); await p.click(`.hc:nth-child(${i + 1}) [data-house]`); await p.click('[data-do=join]'); await p.waitForTimeout(300); }
   await mon.screenshot({ path: OUT + '/m_lobby.png' }); await phones[0].screenshot({ path: OUT + '/p_lobby.png' });
   await phones[0].click('[data-do=start]'); await mon.waitForTimeout(600);
   await mon.screenshot({ path: OUT + '/m_setup.png' });
